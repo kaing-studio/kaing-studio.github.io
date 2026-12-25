@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f2c2b" />
+  <meta name="description" content="凯境医学与核心课程主动回忆错题集总门户，覆盖全 7 科累计 3,043 题与 62 组易混对比卡，全科开放免费精选试刷。" />
+  <title>凯境 · 全 7 科主动回忆自测总门户</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --surface-hover: #f1ede6;
+      --border: #e4ded3;
+      --border-strong: #cfc7b7;
+      --text: #1b1f1e;
+      --text-secondary: #484f4c;
+      --text-muted: #767d79;
+      --ink: #1f2c2b;
+      --ink-hover: #15201f;
+      --ink-soft: #e9efee;
+      --green: #257a4b;
+      --green-soft: #e8f5ee;
+      --red: #c44536;
+      --red-soft: #fbeceb;
+      --amber: #b46d12;
+      --amber-soft: #fdf3e4;
+      --shadow-sm: 0 1px 3px rgba(27, 31, 30, 0.05);
+      --shadow-md: 0 10px 28px rgba(27, 31, 30, 0.08);
+      --radius-sm: 9px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111315;
+      --surface: #191c20;
+      --surface-soft: #202429;
+      --surface-hover: #282e34;
+      --border: #2c3238;
+      --border-strong: #3f474f;
+      --text: #efede8;
+      --text-secondary: #c1bfb9;
+      --text-muted: #8a8e8a;
+      --ink: #dce6e4;
+      --ink-hover: #ffffff;
+      --ink-soft: rgba(220, 230, 228, 0.12);
+      --green: #4ec484;
+      --green-soft: rgba(78, 196, 132, 0.14);
+      --red: #ee7467;
+      --red-soft: rgba(238, 116, 103, 0.15);
+      --amber: #e6a23c;
+      --amber-soft: rgba(230, 162, 60, 0.16);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    /* 顶栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #1f2c2b;
+      color: #f6f4ef;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .brand-mark {
+      background: #283635;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn-primary {
+      color: #111315;
+    }
+    .btn-primary:hover { background: var(--ink-hover); }
+    .btn-outline {
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-outline:hover { background-color: var(--surface-hover); }
+    [data-theme="dark"] .btn-outline {
+      background-color: #23282e;
+      border-color: #46505a;
+      color: #efede8;
+    }
+    [data-theme="dark"] .btn-outline:hover {
+      background-color: #2d343c;
+    }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      font-size: 1rem;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-icon:hover { background: var(--surface-hover); color: var(--text); }
+
+    /* 主体 */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* 扉页 Hero */
+    .hero {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px 26px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1d6f6a 0%, #4c4694 33%, #a8322d 66%, #2c5f63 100%);
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+    .hero h2 {
+      margin: 0 0 10px;
+      font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", serif;
+      font-size: 1.72rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+    }
+    .hero-desc {
+      margin: 0;
+      max-width: 680px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+    .lic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .lic-pill.is-unlocked {
+      background: var(--green-soft);
+      border-color: color-mix(in srgb, var(--green) 36%, transparent);
+      color: var(--green);
+    }
+    .lic-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .metric {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+    }
+    .metric-label {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .metric-val {
+      font-size: 1.42rem;
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-sub {
+      margin-top: 3px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* 继续上次复习条 */
+    .continue-bar {
+      margin-top: 16px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--continue-accent, var(--ink));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .continue-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .continue-sub {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* 筛选栏 */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 14px;
+      flex-wrap: wrap;
+    }
+    .filter-row h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: 0.01em;
+    }
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { background: var(--surface-hover); color: var(--text); }
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .chip.active { color: #111315; }
+
+    /* 七科典籍卡片网格 */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .subject-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--card-accent);
+      border-radius: var(--radius-md);
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .subject-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in srgb, var(--card-accent) 55%, var(--border));
+      border-left-color: var(--card-accent);
+    }
+    .sc-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sc-id-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .sc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .sc-icon svg { width: 100%; height: 100%; display: block; }
+    .sc-name {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .sc-counts {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .sc-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .sc-badge.is-open {
+      background: var(--green-soft);
+      border-color: color-mix(in srgb, var(--green) 34%, transparent);
+      color: var(--green);
+    }
+    .sc-tagline {
+      margin: 12px 0 11px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .sc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .sc-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--card-accent) 10%, transparent);
+      color: var(--card-accent);
+    }
+    .sc-foot {
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sc-prog-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+    .sc-prog-text {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sc-mini-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+    .sc-bar-m { background: var(--green); }
+    .sc-bar-l { background: var(--card-accent); }
+    .sc-bar-w { background: var(--red); }
+    .sc-go {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--card-accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 体系亮点三栏 */
+    .pillars {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+    }
+    .pillar-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .pillar h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+    .pillar p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    /* 页脚与联系 */
+    .footer-card {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .footer-copy strong { color: var(--text); }
+    .footer-meta {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      background: #1b1f1e;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 90;
+    }
+    [data-theme="dark"] .toast {
+      background: #efede8;
+      color: #111315;
+    }
+
+    @media (max-width: 820px) {
+      .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+      .subject-grid { grid-template-columns: 1fr; }
+      .pillars { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .brand-title { font-size: 0.94rem; white-space: nowrap; }
+      .brand-title[data-short] { font-size: 0; }
+      .brand-title[data-short]::before { content: attr(data-short); font-size: 0.94rem; font-weight: 700; color: var(--text); }
+      .brand-sub { display: none; }
+      #btnCopyContact { padding: 6px 10px; font-size: 0.8rem; }
+      #btnCopyContact[data-short] { font-size: 0; }
+      #btnCopyContact[data-short]::before { content: attr(data-short); font-size: 0.8rem; font-weight: 600; color: var(--text); }
+      .container { padding: 16px 12px 56px; }
+      .hero { padding: 20px 16px 18px; }
+      .hero h2 { font-size: 1.32rem; }
+      .hero-desc { font-size: 0.85rem; }
+      .metrics-bar { gap: 8px; margin-top: 16px; padding-top: 14px; }
+      .metric { padding: 10px 11px; }
+      .metric-val { font-size: 1.24rem; }
+      .subject-card { padding: 16px 15px 14px; }
+      .sc-icon { width: 38px; height: 38px; }
+      .footer-card { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 9.5 C8 8.4, 8.9 7.5, 10 7.5 L17 7.5 L17 28.5 L10 28.5 C8.9 28.5, 8 27.6, 8 26.5 Z"/>
+            <path d="M28 9.5 C28 8.4, 27.1 7.5, 26 7.5 L19 7.5 L19 28.5 L26 28.5 C27.1 28.5, 28 27.6, 28 26.5 Z"/>
+            <line x1="12.5" y1="15" x2="12.5" y2="21"/>
+            <line x1="9.8" y1="18" x2="15.2" y2="18"/>
+            <line x1="21.5" y1="15.5" x2="25.2" y2="15.5"/>
+            <line x1="21.5" y1="19" x2="25.2" y2="19"/>
+            <line x1="21.5" y1="22.5" x2="24.2" y2="22.5"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title" data-short="凯境 · 自测台">凯境 · 自测台总门户</h1>
+          <span class="brand-sub">全 7 科主动回忆 · 间隔复测体系</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline" id="btnCopyContact" data-short="获取通票">获取全科通票</button>
+        <button type="button" class="btn btn-icon" id="btnTheme" title="切换素纸 / 深夜护眼主题" aria-label="切换明暗主题">
+          <span id="themeIcon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">KAING ARCHIVE · 全 7 科精校题库矩阵</p>
+          <h2>把每一道错题，都刷成考场上的肌肉记忆</h2>
+          <p class="hero-desc">
+            全 7 科逐题核校原卷并 100% 配齐核心解析、易混辨析与速记口诀；支持间隔重复算法、限时模拟考、断点续刷与 A4 易混对比卡洁净打印。全部科目均开放免费精选试刷，一码同源通解全 7 科。
+          </p>
+        </div>
+        <div class="lic-pill" id="globalLicPill">
+          <span class="lic-dot"></span>
+          <span id="globalLicText">全科开放精选试刷</span>
+        </div>
+      </div>
+
+      <div class="metrics-bar">
+        <div class="metric">
+          <div class="metric-label">全站精校总题量</div>
+          <div class="metric-val">3,043</div>
+          <div class="metric-sub">2,875 道选择题 + 168 张速记卡</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">高频易混对比卡</div>
+          <div class="metric-val">62 组</div>
+          <div class="metric-sub">习概 / 预防 / 卫法支持 A4 打印</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">免费精选试刷体验</div>
+          <div class="metric-val">110 题</div>
+          <div class="metric-sub">全 7 科免登录直接开刷</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label" id="myProgLabel">本机总掌握进度</div>
+          <div class="metric-val" id="myProgVal">0%</div>
+          <div class="metric-sub" id="myProgSub">跨科同源自动汇总学习记录</div>
+        </div>
+      </div>
+    </section>
+
+    <div id="continueWrap" class="hidden"></div>
+
+    <div class="filter-row">
+      <h3>选择学科进入自测</h3>
+      <div class="filter-chips" id="filterChips">
+        <button type="button" class="chip active" data-filter="all">全部 (7)</button>
+        <button type="button" class="chip" data-filter="basic">医学基础 (4)</button>
+        <button type="button" class="chip" data-filter="public">公卫 · 法规 · 思政 (3)</button>
+        <button type="button" class="chip" data-filter="contrast">含易混对比卡 (3)</button>
+      </div>
+    </div>
+
+    <section class="subject-grid" id="subjectGrid"></section>
+
+    <section class="pillars">
+      <article class="pillar">
+        <div class="pillar-kicker">01 · ACTIVE RECALL</div>
+        <h4>拒绝假性看懂，真间隔重复</h4>
+        <p>连续 3 次答对才晋级「已掌握」，答错即刻降回「薄弱」；题干否定词自动高亮防呆，搭配限时模拟考与迷你答题卡直面真考场。</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar-kicker">02 · ZERO BLINDNESS</div>
+        <h4>原卷逐字精校 + 防盲从标注</h4>
+        <p>每道题 100% 配齐核心解析、易混辨析与速记口诀；遇原卷印错或新旧法条/教材差异，忠实留原答案保机考分并挂琥珀徽标点破陷阱。</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar-kicker">03 · SEAMLESS ACCESS</div>
+        <h4>手机微信直连，全科同源通解</h4>
+        <p>纯静态零水印、免代理国内秒开、切后台自动断点续刷；全科通票在任意一科输入一次，切换其他 6 科自动免密全解。</p>
+      </article>
+    </section>
+
+    <div class="footer-card">
+      <p class="footer-copy">
+        <strong>全 7 科打包通票 / 单科激活码获取：</strong><span id="contactTipText"></span>
+      </p>
+      <button type="button" class="btn btn-primary" id="btnCopyWechat">复制微信号：k15779829635</button>
+    </div>
+
+    <p class="footer-meta">凯境 · Kaing｜数据更新于 2026-12-25｜纯本地存储学习记录，隐私安全</p>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const DATA = {"generatedAt":"2026-12-25","totals":{"subjects":7,"items":3043,"choices":2875,"flashcards":168,"contrastCards":62,"demoItems":110,"demoContrast":9},"contactTip":"如需获取「七科打包通票」或单科激活码，请联系 VX:k15779829635——Kaing-STUDIO（七科同站输入一次即可全科自动解锁）。","wechatId":"k15779829635","subjects":[{"id":"pharma","name":"药理学错题集","shortName":"药理学","codePrefix":"PH","color":"#1d6f6a","darkColor":"#5bc2ba","storageKey":"pharma_mistake_bank_v1","tagline":"39 章考纲全覆盖，含选择题与核心药物机制速记卡","repoSlug":"pharma-quiz","onlinePath":"/pharma-quiz/","localPath":"../药理学错题集/index.html","category":"basic","highlights":["39 章全考纲","168 速记卡","限时模拟考"],"totalItems":1248,"choiceCount":1080,"flashcardCount":168,"contrastCount":0,"cautionCount":0,"chapterCount":39,"demoChoices":15,"demoFlashcards":5,"demoContrast":0,"updatedAt":"2026-12-14","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#1d6f6a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Rx</text>\n</svg>"},{"id":"pathophys","name":"病理生理学错题集","shortName":"病理生理学","codePrefix":"PP","color":"#8c3b4a","darkColor":"#e38b9b","storageKey":"pathophys_mistake_bank_v1","tagline":"发病机制与临床病例精析，直击酸碱、休克、缺氧与心衰","repoSlug":"pathophys-quiz","onlinePath":"/pathophys-quiz/","localPath":"../病理生理学错题集/index.html","category":"basic","highlights":["机制深解析","病例应用","限时模拟考"],"totalItems":347,"choiceCount":347,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":11,"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-14","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#8c3b4a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Pp</text>\n</svg>"},{"id":"genetics","name":"医学遗传学错题集","shortName":"医学遗传学","codePrefix":"MG","color":"#4c4694","darkColor":"#9c96e8","storageKey":"genetics_mistake_bank_v1","tagline":"13 章考纲 + 人卫补充去重精校，含系谱图与遗传计算","repoSlug":"genetics-quiz","onlinePath":"/genetics-quiz/","localPath":"../医学遗传学错题集/index.html","category":"basic","highlights":["含高清系谱图","人卫补充去重","限时模拟考"],"totalItems":582,"choiceCount":582,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":13,"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-18","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c4694\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M168 112 C168 184, 344 184, 344 256 C344 328, 168 328, 168 400\" stroke-width=\"24\"/>\n    <path d=\"M344 112 C344 184, 168 184, 168 256 C168 328, 344 328, 344 400\" stroke-width=\"24\" stroke-opacity=\"0.72\"/>\n    <line x1=\"186\" y1=\"146\" x2=\"326\" y2=\"146\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n    <line x1=\"214\" y1=\"194\" x2=\"298\" y2=\"194\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"214\" y1=\"318\" x2=\"298\" y2=\"318\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"186\" y1=\"366\" x2=\"326\" y2=\"366\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n  </g>\n</svg>"},{"id":"anatomy","name":"断层解剖学错题集","shortName":"断层解剖学","codePrefix":"SA","color":"#9b4a2c","darkColor":"#e59676","storageKey":"sectional_anatomy_mistake_bank_v1","tagline":"八次课后测试全录，含 29 道临床影像病例定位专攻","repoSlug":"anatomy-quiz","onlinePath":"/anatomy-quiz/","localPath":"../断层解剖学错题集/index.html","category":"basic","highlights":["八次测试全覆","29 临床影像定位","限时模拟考"],"totalItems":256,"choiceCount":256,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":8,"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-16","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#9b4a2c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <ellipse cx=\"256\" cy=\"262\" rx=\"150\" ry=\"118\" stroke-width=\"22\"/>\n    <ellipse cx=\"256\" cy=\"262\" rx=\"88\" ry=\"66\" stroke-width=\"14\" stroke-opacity=\"0.7\"/>\n    <circle cx=\"256\" cy=\"262\" r=\"20\" fill=\"#ffffff\" stroke=\"none\"/>\n    <line x1=\"72\" y1=\"128\" x2=\"440\" y2=\"128\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n    <line x1=\"72\" y1=\"400\" x2=\"440\" y2=\"400\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n  </g>\n</svg>"},{"id":"xigai","name":"习概错题集","shortName":"习概","codePrefix":"XG","color":"#a8322d","darkColor":"#e87f7a","storageKey":"xigai_mistake_bank_v1","tagline":"15 专题单选 + 多选全解，配 22 组易混提法横向对比卡","repoSlug":"xigai-quiz","onlinePath":"/xigai-quiz/","localPath":"../习概错题集/index.html","category":"public","highlights":["单选 + 多选","22 组提法对比卡","A4 洁净打印"],"totalItems":204,"choiceCount":204,"flashcardCount":0,"contrastCount":22,"cautionCount":0,"chapterCount":15,"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-19","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#a8322d\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 极简展开书卷 -->\n    <path d=\"M120 344 C156 320, 214 322, 256 348 C298 322, 356 320, 392 344 L392 192 C356 170, 298 172, 256 196 C214 172, 156 170, 120 192 Z\" stroke-width=\"20\"/>\n    <line x1=\"256\" y1=\"196\" x2=\"256\" y2=\"348\" stroke-width=\"16\" stroke-opacity=\"0.82\"/>\n    <line x1=\"158\" y1=\"234\" x2=\"220\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"158\" y1=\"274\" x2=\"216\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"292\" y1=\"234\" x2=\"354\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"296\" y1=\"274\" x2=\"354\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <!-- 顶部启明星徽 -->\n    <path d=\"M256 102 L267 132 L299 132 L273 150 L283 180 L256 162 L229 180 L239 150 L213 132 L245 132 Z\" fill=\"#ffffff\" stroke=\"none\"/>\n  </g>\n</svg>"},{"id":"preventive","name":"预防医学错题集","shortName":"预防医学","codePrefix":"PM","color":"#2f6b3c","darkColor":"#74c48a","storageKey":"preventive_mistake_bank_v1","tagline":"六次测试 + 考前补充 7 大专题，配 22 组公式与职业中毒卡","repoSlug":"preventive-quiz","onlinePath":"/preventive-quiz/","localPath":"../预防医学错题集/index.html","category":"public","highlights":["六测 + 考前补充","22 组公式概念卡","A4 洁净打印"],"totalItems":306,"choiceCount":306,"flashcardCount":0,"contrastCount":22,"cautionCount":12,"chapterCount":7,"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-23","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2f6b3c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 公共卫生守护盾牌 -->\n    <path d=\"M256 96 L380 144 L380 250 C380 334, 326 390, 256 420 C186 390, 132 334, 132 250 L132 144 Z\" stroke-width=\"22\"/>\n    <!-- 医学守护十字 -->\n    <line x1=\"256\" y1=\"184\" x2=\"256\" y2=\"322\" stroke-width=\"24\"/>\n    <line x1=\"188\" y1=\"253\" x2=\"324\" y2=\"253\" stroke-width=\"24\"/>\n    <!-- 顶部生态嫩芽点缀 -->\n    <circle cx=\"256\" cy=\"140\" r=\"10\" fill=\"#ffffff\" stroke=\"none\" opacity=\"0.88\"/>\n  </g>\n</svg>"},{"id":"healthlaw","name":"卫生法规错题集","shortName":"卫生法规","codePrefix":"HL","color":"#2c5f63","darkColor":"#6ebcc2","storageKey":"healthlaw_mistake_bank_v1","tagline":"医疗损害与药品管理法精校，配 18 组法条对比卡与防盲从提示","repoSlug":"healthlaw-quiz","onlinePath":"/healthlaw-quiz/","localPath":"../卫生法规错题集/index.html","category":"public","highlights":["法条防盲从标注","18 组法条对比卡","A4 洁净打印"],"totalItems":100,"choiceCount":100,"flashcardCount":0,"contrastCount":18,"cautionCount":8,"chapterCount":2,"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-23","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2c5f63\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 法典天平立柱与底座 -->\n    <line x1=\"256\" y1=\"108\" x2=\"256\" y2=\"394\" stroke-width=\"20\"/>\n    <line x1=\"178\" y1=\"394\" x2=\"334\" y2=\"394\" stroke-width=\"22\"/>\n    <!-- 天平横梁 -->\n    <line x1=\"128\" y1=\"176\" x2=\"384\" y2=\"176\" stroke-width=\"20\"/>\n    <!-- 顶部医法圆环 -->\n    <circle cx=\"256\" cy=\"128\" r=\"20\" stroke-width=\"16\"/>\n    <!-- 左秤盘 -->\n    <path d=\"M128 176 L92 268 L164 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M84 268 C94 300, 162 300, 172 268\" stroke-width=\"16\"/>\n    <!-- 右秤盘 -->\n    <path d=\"M384 176 L348 268 L420 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M340 268 C350 300, 418 300, 428 268\" stroke-width=\"16\"/>\n    <!-- 中央医学十字点缀 -->\n    <line x1=\"256\" y1=\"252\" x2=\"256\" y2=\"312\" stroke-width=\"18\"/>\n    <line x1=\"226\" y1=\"282\" x2=\"286\" y2=\"282\" stroke-width=\"18\"/>\n  </g>\n</svg>"}]};
+      const THEME_KEY = "kaing_portal_theme_v1";
+      const SHARED_CODE_KEY = "kaing_lic_shared_v1";
+      const isLocalFile = location.protocol === "file:";
+
+      let currentFilter = "all";
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+      }
+
+      function applyTheme(t) {
+        const next = t === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        document.getElementById("themeIcon").textContent = next === "dark" ? "☀" : "☾";
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+      }
+
+      function readSubjectProgress(storageKey) {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return null;
+          const st = JSON.parse(raw);
+          const prog = st && st.progress && typeof st.progress === "object" ? st.progress : {};
+          let mastered = 0, learning = 0, weak = 0, tested = 0, lastAt = 0;
+          Object.values(prog).forEach((p) => {
+            if (!p || typeof p !== "object") return;
+            if (p.status === "mastered") mastered += 1;
+            else if (p.status === "learning") learning += 1;
+            else if (p.status === "weak") weak += 1;
+            if (p.lastTestedAt) {
+              tested += 1;
+              if (p.lastTestedAt > lastAt) lastAt = p.lastTestedAt;
+            }
+          });
+          return { mastered, learning, weak, tested, lastAt };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function readLicenseSummary() {
+        let sharedCode = "";
+        try { sharedCode = (localStorage.getItem(SHARED_CODE_KEY) || "").trim(); } catch (_) {}
+        const singleUnlocked = new Set();
+        DATA.subjects.forEach((s) => {
+          try {
+            const v = (localStorage.getItem("kaing_lic_" + s.id + "_v1") || "").trim();
+            if (v) singleUnlocked.add(s.id);
+          } catch (_) {}
+        });
+        return { sharedCode, singleUnlocked };
+      }
+
+      function getHref(s) {
+        return isLocalFile ? s.localPath : s.onlinePath;
+      }
+
+      function renderAll() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const lic = readLicenseSummary();
+        const licPill = document.getElementById("globalLicPill");
+        const licText = document.getElementById("globalLicText");
+
+        if (lic.sharedCode) {
+          licPill.classList.add("is-unlocked");
+          licText.textContent = lic.sharedCode.startsWith("ALL-")
+            ? "已保存全 " + DATA.totals.subjects + " 科通票 · 点科自动解锁"
+            : "已保存全科专属授权 · 点科自动解锁";
+        } else if (lic.singleUnlocked.size > 0) {
+          licPill.classList.add("is-unlocked");
+          licText.textContent = "已解锁 " + lic.singleUnlocked.size + " 科单科版 · 其余开放免费试刷";
+        } else {
+          licPill.classList.remove("is-unlocked");
+          licText.textContent = "全部 " + DATA.totals.subjects + " 科均开放免费精选试刷";
+        }
+
+        let totalMastered = 0;
+        let totalTested = 0;
+        let totalWeak = 0;
+        let recentSubject = null;
+        let recentAt = 0;
+
+        const enriched = DATA.subjects.map((s) => {
+          const p = readSubjectProgress(s.storageKey) || { mastered: 0, learning: 0, weak: 0, tested: 0, lastAt: 0 };
+          totalMastered += p.mastered;
+          totalTested += p.tested;
+          totalWeak += p.weak;
+          if (p.lastAt > recentAt) {
+            recentAt = p.lastAt;
+            recentSubject = { s, p };
+          }
+          const isUnlocked = Boolean(lic.sharedCode) || lic.singleUnlocked.has(s.id);
+          return { s, p, isUnlocked };
+        });
+
+        const totalPct = DATA.totals.items ? Math.round((totalMastered / DATA.totals.items) * 100) : 0;
+        document.getElementById("myProgVal").textContent = totalPct + "%";
+        document.getElementById("myProgSub").textContent =
+          totalTested > 0
+            ? "已掌握 " + totalMastered + " 题 · 累计练过 " + totalTested + " 题" + (totalWeak ? " · 薄弱 " + totalWeak : "")
+            : "尚无作答记录，选一科开始首测吧";
+
+        const contWrap = document.getElementById("continueWrap");
+        if (recentSubject) {
+          const { s, p } = recentSubject;
+          const accent = isDark ? s.darkColor : s.color;
+          contWrap.classList.remove("hidden");
+          contWrap.innerHTML =
+            '<div class="continue-bar" style="--continue-accent:' + accent + '">' +
+              '<div>' +
+                '<div class="continue-title">继续上次复习：' + s.name + '</div>' +
+                '<div class="continue-sub">已掌握 ' + p.mastered + ' / ' + s.totalItems + ' 题' + (p.weak ? ' · 当前薄弱 ' + p.weak + ' 题待攻克' : ' · 保持节奏，继续推进') + '</div>' +
+              '</div>' +
+              '<a class="btn btn-primary" href="' + getHref(s) + '">立即继续 →</a>' +
+            '</div>';
+        } else {
+          contWrap.classList.add("hidden");
+        }
+
+        const filtered = enriched.filter(({ s }) => {
+          if (currentFilter === "all") return true;
+          if (currentFilter === "contrast") return s.contrastCount > 0;
+          return s.category === currentFilter;
+        });
+
+        const grid = document.getElementById("subjectGrid");
+        grid.innerHTML = filtered.map(({ s, p, isUnlocked }) => {
+          const accent = isDark ? s.darkColor : s.color;
+          const mPct = s.totalItems ? (p.mastered / s.totalItems) * 100 : 0;
+          const lPct = s.totalItems ? (p.learning / s.totalItems) * 100 : 0;
+          const wPct = s.totalItems ? (p.weak / s.totalItems) * 100 : 0;
+          const countParts = [s.choiceCount + " 题"];
+          if (s.flashcardCount > 0) countParts.push(s.flashcardCount + " 速记卡");
+          if (s.contrastCount > 0) countParts.push(s.contrastCount + " 对比卡");
+          countParts.push(s.chapterCount + " 章/专题");
+
+          const badgeText = isUnlocked ? "✓ 已授权完整版" : ("免费试刷 " + (s.demoChoices + s.demoFlashcards) + " 题");
+          const progLabel = p.tested > 0
+            ? "已掌握 " + p.mastered + " / " + s.totalItems + (p.weak ? " · 薄弱 " + p.weak : "")
+            : "待首测 · 含解析 / 易混辨析 / 速记口诀";
+
+          return (
+            '<a class="subject-card" href="' + getHref(s) + '" style="--card-accent:' + accent + '">' +
+              '<div class="sc-head">' +
+                '<div class="sc-id-wrap">' +
+                  '<div class="sc-icon" aria-hidden="true">' + s.iconSvg + '</div>' +
+                  '<div>' +
+                    '<h4 class="sc-name">' + s.name + '</h4>' +
+                    '<div class="sc-counts">' + countParts.join(" · ") + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="sc-badge' + (isUnlocked ? ' is-open' : '') + '">' + badgeText + '</span>' +
+              '</div>' +
+              '<p class="sc-tagline">' + s.tagline + '</p>' +
+              '<div class="sc-tags">' + s.highlights.map((h) => '<span class="sc-tag">' + h + '</span>').join("") + '</div>' +
+              '<div class="sc-foot">' +
+                '<div class="sc-prog-wrap">' +
+                  '<div class="sc-prog-text">' + progLabel + '</div>' +
+                  '<div class="sc-mini-bar">' +
+                    '<div class="sc-bar-m" style="width:' + mPct + '%"></div>' +
+                    '<div class="sc-bar-l" style="width:' + lPct + '%"></div>' +
+                    '<div class="sc-bar-w" style="width:' + wPct + '%"></div>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="sc-go">' + (isUnlocked ? '进入自测 →' : '免费试刷 →') + '</span>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join("");
+      }
+
+      function copyWechat() {
+        const text = DATA.wechatId;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast("已复制微信号 " + text + "，备注「错题集」获取通票"))
+            .catch(() => showToast("请添加微信：" + text + "（备注错题集）"));
+        } else {
+          showToast("请添加微信：" + text + "（备注错题集）");
+        }
+      }
+
+      document.getElementById("contactTipText").textContent = DATA.contactTip;
+      document.getElementById("btnCopyContact").addEventListener("click", copyWechat);
+      document.getElementById("btnCopyWechat").addEventListener("click", copyWechat);
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+        renderAll();
+      });
+
+      document.getElementById("filterChips").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll("#filterChips .chip").forEach((c) => {
+          c.classList.toggle("active", c === btn);
+        });
+        renderAll();
+      });
+
+      let savedTheme = "light";
+      try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (_) {}
+      applyTheme(savedTheme);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
