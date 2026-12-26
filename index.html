@@ -18,7 +18,7 @@
       --border-strong: #cfc7b7;
       --text: #1b1f1e;
       --text-secondary: #484f4c;
-      --text-muted: #767d79;
+      --text-muted: #707773;
       --ink: #1f2c2b;
       --ink-hover: #15201f;
       --ink-soft: #e9efee;
@@ -44,15 +44,15 @@
       --border: #2c3238;
       --border-strong: #3f474f;
       --text: #efede8;
-      --text-secondary: #c1bfb9;
-      --text-muted: #8a8e8a;
+      --text-secondary: #cac8c2;
+      --text-muted: #989c97;
       --ink: #dce6e4;
       --ink-hover: #ffffff;
       --ink-soft: rgba(220, 230, 228, 0.12);
       --green: #4ec484;
-      --green-soft: rgba(78, 196, 132, 0.14);
+      --green-soft: rgba(78, 196, 132, 0.15);
       --red: #ee7467;
-      --red-soft: rgba(238, 116, 103, 0.15);
+      --red-soft: rgba(238, 116, 103, 0.16);
       --amber: #e6a23c;
       --amber-soft: rgba(230, 162, 60, 0.16);
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
@@ -60,6 +60,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body {
       margin: 0;
       padding: 0;
@@ -85,7 +86,7 @@
     .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 11px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -127,7 +128,7 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
     .btn {
@@ -146,13 +147,12 @@
       white-space: nowrap;
     }
     .btn:active { transform: translateY(1px); }
+    .btn-sm { padding: 6px 11px; font-size: 0.81rem; }
     .btn-primary {
       background: var(--ink);
       color: #ffffff;
     }
-    [data-theme="dark"] .btn-primary {
-      color: #111315;
-    }
+    [data-theme="dark"] .btn-primary { color: #111315; }
     .btn-primary:hover { background: var(--ink-hover); }
     .btn-outline {
       -webkit-appearance: none;
@@ -167,9 +167,22 @@
       border-color: #46505a;
       color: #efede8;
     }
-    [data-theme="dark"] .btn-outline:hover {
-      background-color: #2d343c;
+    [data-theme="dark"] .btn-outline:hover { background-color: #2d343c; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
     }
+    .btn-ghost:hover { background: var(--surface-hover); color: var(--text); }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--red);
+    }
+    .btn-danger-ghost:hover { background: var(--red-soft); }
+    .btn-danger-solid {
+      background: var(--red);
+      color: #ffffff;
+    }
+    .btn-danger-solid:hover { filter: brightness(0.92); }
     .btn-icon {
       width: 36px;
       height: 36px;
@@ -184,16 +197,49 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 72px;
+      padding: 22px 20px 72px;
     }
 
-    /* 扉页 Hero */
+    /* 置顶继续复习条（行动优先） */
+    .continue-bar {
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--continue-accent, var(--ink)) 32%, var(--border));
+      border-left: 4px solid var(--continue-accent, var(--ink));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .continue-kicker {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--continue-accent, var(--ink));
+      margin-bottom: 2px;
+    }
+    .continue-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .continue-sub {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* 扉页 Hero（精简克制） */
     .hero {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 30px 32px 26px;
+      padding: 24px 28px 22px;
       box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
@@ -208,29 +254,36 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     .eyebrow {
-      margin: 0 0 8px;
-      font-size: 0.74rem;
+      margin: 0 0 6px;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--text-muted);
     }
     .hero h2 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", serif;
-      font-size: 1.72rem;
+      font-size: 1.62rem;
       line-height: 1.3;
       letter-spacing: -0.01em;
       font-weight: 700;
     }
     .hero-desc {
       margin: 0;
-      max-width: 680px;
-      font-size: 0.94rem;
+      max-width: 640px;
+      font-size: 0.91rem;
       color: var(--text-secondary);
+    }
+    .hero-cta-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .lic-pill {
       display: inline-flex;
@@ -238,13 +291,16 @@
       gap: 7px;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       border: 1px solid var(--border-strong);
       background: var(--surface-soft);
       color: var(--text-secondary);
       flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
     }
+    .lic-pill:hover { background: var(--surface-hover); color: var(--text); }
     .lic-pill.is-unlocked {
       background: var(--green-soft);
       border-color: color-mix(in srgb, var(--green) 36%, transparent);
@@ -260,57 +316,32 @@
     .metrics-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 22px;
-      padding-top: 20px;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
     }
     .metric {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px 15px;
+      padding: 11px 14px;
     }
     .metric-label {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .metric-val {
-      font-size: 1.42rem;
+      font-size: 1.36rem;
       font-weight: 700;
       line-height: 1.15;
       font-variant-numeric: tabular-nums;
     }
     .metric-sub {
       margin-top: 3px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
-    }
-
-    /* 继续上次复习条 */
-    .continue-bar {
-      margin-top: 16px;
-      padding: 13px 18px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--continue-accent, var(--ink));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-sm);
-    }
-    .continue-title {
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-    .continue-sub {
-      font-size: 0.81rem;
-      color: var(--text-muted);
-      margin-top: 2px;
     }
 
     /* 筛选栏 */
@@ -319,8 +350,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin: 26px 0 14px;
+      margin: 22px 0 12px;
       flex-wrap: wrap;
+      scroll-margin-top: 68px;
     }
     .filter-row h3 {
       margin: 0;
@@ -435,7 +467,7 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--card-accent);
       border-radius: var(--radius-md);
-      padding: 20px 20px 18px;
+      padding: 18px 18px 16px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease;
     }
@@ -458,8 +490,8 @@
       min-width: 0;
     }
     .sc-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 11px;
       overflow: hidden;
       flex-shrink: 0;
@@ -468,13 +500,13 @@
     .sc-icon svg { width: 100%; height: 100%; display: block; }
     .sc-name {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       line-height: 1.25;
     }
     .sc-counts {
       margin-top: 3px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
@@ -494,28 +526,28 @@
       color: var(--green);
     }
     .sc-tagline {
-      margin: 12px 0 11px;
-      font-size: 0.87rem;
+      margin: 10px 0 10px;
+      font-size: 0.85rem;
       color: var(--text-secondary);
-      line-height: 1.55;
+      line-height: 1.54;
       flex: 1;
     }
     .sc-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .sc-tag {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 6px;
-      background: color-mix(in srgb, var(--card-accent) 10%, transparent);
+      background: color-mix(in srgb, var(--card-accent) 9%, transparent);
       color: var(--card-accent);
     }
     .sc-foot {
-      padding-top: 12px;
+      padding-top: 11px;
       border-top: 1px dashed var(--border);
       display: flex;
       align-items: center;
@@ -528,9 +560,20 @@
     }
     .sc-prog-text {
       font-size: 0.76rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       margin-bottom: 5px;
       font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+    .sc-due-num {
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .sc-weak-num {
+      color: var(--red);
+      font-weight: 700;
     }
     .sc-mini-bar {
       height: 5px;
@@ -550,7 +593,7 @@
       flex-shrink: 0;
     }
 
-    /* 体系亮点三栏 */
+    /* 体系亮点三栏（下沉至选科区之后） */
     .pillars {
       margin-top: 28px;
       display: grid;
@@ -607,6 +650,119 @@
       color: var(--text-muted);
     }
 
+    /* 通用弹窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(17, 19, 21, 0.56);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+    .modal-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-card h4 {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+    .info-label { color: var(--text-muted); }
+    .info-val { font-weight: 600; color: var(--text); text-align: right; }
+    .rule-list {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rule-list strong { color: var(--text); }
+    .inline-confirm {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--red-soft);
+      border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .inline-confirm-title { font-weight: 700; color: var(--red); }
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-row.end { justify-content: flex-end; }
+    .owner-sync-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .owner-sync-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+    }
+    .owner-sync-item:hover { border-color: var(--border-strong); }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -619,7 +775,9 @@
       font-size: 0.85rem;
       font-weight: 600;
       box-shadow: var(--shadow-md);
-      z-index: 90;
+      z-index: 95;
+      max-width: calc(100vw - 28px);
+      text-align: center;
     }
     [data-theme="dark"] .toast {
       background: #efede8;
@@ -632,23 +790,28 @@
       .pillars { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
-      .topbar-inner { padding: 10px 14px; gap: 8px; }
-      .brand-mark { width: 32px; height: 32px; }
-      .brand-title { font-size: 0.94rem; white-space: nowrap; }
+      .topbar-inner { padding: 9px 12px; gap: 6px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .brand-title { font-size: 0.92rem; white-space: nowrap; }
       .brand-title[data-short] { font-size: 0; }
-      .brand-title[data-short]::before { content: attr(data-short); font-size: 0.94rem; font-weight: 700; color: var(--text); }
+      .brand-title[data-short]::before { content: attr(data-short); font-size: 0.92rem; font-weight: 700; color: var(--text); }
       .brand-sub { display: none; }
-      #btnCopyContact { padding: 6px 10px; font-size: 0.8rem; }
-      #btnCopyContact[data-short] { font-size: 0; }
-      #btnCopyContact[data-short]::before { content: attr(data-short); font-size: 0.8rem; font-weight: 600; color: var(--text); }
-      .container { padding: 16px 12px 56px; }
-      .hero { padding: 20px 16px 18px; }
-      .hero h2 { font-size: 1.32rem; }
-      .hero-desc { font-size: 0.85rem; }
-      .metrics-bar { gap: 8px; margin-top: 16px; padding-top: 14px; }
-      .metric { padding: 10px 11px; }
-      .metric-val { font-size: 1.24rem; }
-      .subject-card { padding: 16px 15px 14px; }
+      .topbar-actions .btn-outline { padding: 6px 9px; font-size: 0.78rem; }
+      #btnOpenBuyModal[data-short],
+      #btnOpenCenterModal[data-short] { font-size: 0; }
+      #btnOpenBuyModal[data-short]::before,
+      #btnOpenCenterModal[data-short]::before { content: attr(data-short); font-size: 0.78rem; font-weight: 600; color: var(--text); }
+      .container { padding: 14px 12px 54px; }
+      .continue-bar { padding: 12px 14px; margin-bottom: 12px; }
+      .hero { padding: 18px 15px 16px; }
+      .hero h2 { font-size: 1.24rem; margin-bottom: 6px; }
+      .hero-desc { font-size: 0.83rem; line-height: 1.52; }
+      .hero-cta-row { margin-top: 12px; gap: 8px; }
+      .hero-cta-row .btn { flex: 1; padding: 8px 10px; font-size: 0.83rem; }
+      .metrics-bar { gap: 8px; margin-top: 14px; padding-top: 12px; }
+      .metric { padding: 9px 10px; }
+      .metric-val { font-size: 1.2rem; }
+      .subject-card { padding: 15px 14px 13px; }
       .sc-icon { width: 38px; height: 38px; }
       .footer-card { padding: 15px; }
     }
@@ -676,7 +839,8 @@
       </div>
 
       <div class="topbar-actions">
-        <button type="button" class="btn btn-outline" id="btnCopyContact" data-short="获取通票">获取全科通票</button>
+        <button type="button" class="btn btn-outline" id="btnOpenCenterModal" data-short="本机管理">本机授权与备份</button>
+        <button type="button" class="btn btn-outline" id="btnOpenBuyModal" data-short="获取通票">获取全科通票</button>
         <button type="button" class="btn btn-icon" id="btnTheme" title="切换素纸 / 深夜护眼主题" aria-label="切换明暗主题">
           <span id="themeIcon">☾</span>
         </button>
@@ -685,26 +849,33 @@
   </header>
 
   <main class="container">
+    <!-- 老用户置顶快捷续刷（无记录时自动隐藏） -->
+    <div id="continueWrap" class="hidden"></div>
+
     <section class="hero">
       <div class="hero-top">
         <div>
           <p class="eyebrow">KAING ARCHIVE · 全 7 科精校题库矩阵</p>
           <h2>把每一道错题，都刷成考场上的肌肉记忆</h2>
           <p class="hero-desc">
-            全 7 科逐题核校原卷并 100% 配齐核心解析、易混辨析与速记口诀；支持间隔重复算法、限时模拟考、断点续刷与 A4 易混对比卡洁净打印。全部科目均开放免费精选试刷，一码同源通解全 7 科。
+            全 7 科原卷逐题精校，配齐解析、易混辨析与速记口诀；开放免费精选试刷，一码同源通解全 7 科。
           </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" id="btnHeroStart" href="#subjectSection">选科直接免费试刷 ↓</a>
+            <button type="button" class="btn btn-outline" id="btnHeroCenter">备份 / 恢复进度</button>
+          </div>
         </div>
-        <div class="lic-pill" id="globalLicPill">
+        <button type="button" class="lic-pill" id="globalLicPill" title="点击查看本机授权状态与备份进度">
           <span class="lic-dot"></span>
           <span id="globalLicText">全科开放精选试刷</span>
-        </div>
+        </button>
       </div>
 
       <div class="metrics-bar">
         <div class="metric">
           <div class="metric-label">全站精校总题量</div>
           <div class="metric-val">3,483</div>
-          <div class="metric-sub">3,315 道选择题 + 168 张速记卡</div>
+          <div class="metric-sub">3,315 道选择题 + 168 速记卡</div>
         </div>
         <div class="metric">
           <div class="metric-label">高频易混对比卡</div>
@@ -712,7 +883,7 @@
           <div class="metric-sub">习概 / 预防 / 卫法支持 A4 打印</div>
         </div>
         <div class="metric">
-          <div class="metric-label">免费精选试刷体验</div>
+          <div class="metric-label">免费精选试刷</div>
           <div class="metric-val">110 题</div>
           <div class="metric-sub">全 7 科免登录直接开刷</div>
         </div>
@@ -724,9 +895,7 @@
       </div>
     </section>
 
-    <div id="continueWrap" class="hidden"></div>
-
-    <div class="filter-row">
+    <div class="filter-row" id="subjectSection">
       <h3>选择学科进入自测</h3>
       <div class="filter-chips" id="filterChips">
         <button type="button" class="chip active" data-filter="all">全部 (7)</button>
@@ -764,22 +933,122 @@
 
     <div class="footer-card">
       <p class="footer-copy">
-        <strong>全 7 科打包通票 / 单科激活码获取：</strong><span id="contactTipText"></span>
+        <strong>全 7 科打包通票 / 单科激活码获取：</strong>查看适用范围、换机恢复与防泄露规则，添加微信咨询当前优惠价。
       </p>
-      <button type="button" class="btn btn-primary" id="btnCopyWechat">复制微信号：k15779829635</button>
+      <button type="button" class="btn btn-primary" id="btnFooterBuy">查看通票说明与微信</button>
     </div>
 
-    <p class="footer-meta">凯境 · Kaing｜数据更新于 2026-12-25｜纯本地存储学习记录，隐私安全</p>
+    <p class="footer-meta">凯境 · Kaing｜数据更新于 2026-12-26｜学习记录存于本机浏览器（支持随时导出备份），隐私安全</p>
   </main>
+
+  <!-- 弹窗 1：获取全科通票 / 单科授权透明说明（不写死价格，先写清规则再给微信） -->
+  <div class="modal-backdrop hidden" id="portalBuyModal" role="dialog" aria-modal="true" aria-labelledby="buyModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="buyModalTitle">获取授权与使用说明</h3>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseBuyModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-card">
+          <h4>授权版本与覆盖范围</h4>
+          <ul class="rule-list">
+            <li><strong>免费精选试刷</strong>：全部 7 科均免登录开放精选原题与对比卡（共 110 题），建议先真实体验满意后再解锁。</li>
+            <li><strong>单科激活码</strong>：解锁指定单科全部精校原题、速记卡/易混对比卡（含 A4 打印）与限时模拟考。</li>
+            <li><strong>全 7 科打包通票</strong>：同站输入一次自动解锁全部 7 科（当前共 3,483 题 + 62 组对比卡），无需每科重复输码。</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h4>换设备、清缓存与防泄露规则</h4>
+          <ul class="rule-list">
+            <li><strong>换手机 / 清缓存恢复</strong>：妥善保管你的激活码，在本人常用设备上重新输入原激活码即可立即恢复完整题库。</li>
+            <li><strong>学习进度迁移</strong>：学习进度保存在本机浏览器，可在总门户「本机授权与备份」一键导出/导入全 7 科纯进度备份文件，换机不丢记录。</li>
+            <li><strong>防泄露溯源条款</strong>：授权页面带防泄露溯源标识，仅限本人备考使用；严禁批量截图、外借或二次转售，违规激活码将被停用。</li>
+            <li><strong>价格与咨询</strong>：当前单科/全科优惠价、单科补差升级与后续科目录入说明，请添加作者微信直接咨询。</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.78rem; color:var(--text-muted)">作者联系微信（备注「错题集」）</div>
+            <div style="font-size:1.02rem; font-weight:700; letter-spacing:0.03em">k15779829635</div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnModalCopyWx">复制微信号：k15779829635</button>
+        </div>
+
+        <div class="btn-row end">
+          <button type="button" class="btn btn-ghost" id="btnBuyModalDone">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：本机授权与全七科纯学习进度备份中心 -->
+  <div class="modal-backdrop hidden" id="portalCenterModal" role="dialog" aria-modal="true" aria-labelledby="centerModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="centerModalTitle">本机授权与全科进度备份</h3>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseCenterModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-card">
+          <h4>本机授权状态</h4>
+          <div class="info-row"><span class="info-label">当前版本</span><span class="info-val" id="centerLicStatus">免费精选试刷</span></div>
+          <div class="info-row"><span class="info-label">已解锁范围</span><span class="info-val" id="centerLicScope">全部 7 科开放试刷</span></div>
+          <div class="btn-row" style="margin-top:4px; justify-content:space-between;">
+            <span style="font-size:0.77rem; color:var(--text-muted)">如需激活新码，进入任意学科顶栏点「解锁」即可</span>
+            <button type="button" class="btn btn-danger-ghost btn-sm hidden" id="btnCenterLogout">退出本机授权</button>
+          </div>
+          <div class="inline-confirm hidden" id="centerLogoutConfirm">
+            <div class="inline-confirm-title">确认退出本机保存的全部授权？</div>
+            <div>仅清除当前浏览器的授权码并回到试刷版；<strong>全部 7 科的刷题进度、收藏与笔记完整保留</strong>，原激活码随时可重输恢复。</div>
+            <div class="btn-row end">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnCancelCenterLogout">先不退出</button>
+              <button type="button" class="btn btn-danger-solid btn-sm" id="btnConfirmCenterLogout">确认退出本机授权</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>全 7 科学习进度本地备份（换机 / 清缓存防丢）</h4>
+          <p style="margin:0; font-size:0.81rem; color:var(--text-secondary); line-height:1.55;">
+            一键打包或恢复全部 7 科的<strong>掌握度、薄弱标记、收藏、错因标签与复盘笔记</strong>（纯进度文件，不含题库内容）。导入时按最新答题时间智能合并，不会覆盖更新记录。
+          </p>
+          <div class="info-row"><span class="info-label">本机已记录进度</span><span class="info-val" id="centerProgSummary">0 题</span></div>
+          <div class="btn-row" style="margin-top:4px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportAllProgress">导出全科进度备份 (.json)</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              导入并合并备份
+              <input type="file" id="inputImportAllProgress" accept=".json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <!-- 仅当本机已启用站长同步留痕时低调浮现，普通买家永远不可见 -->
+        <div class="info-card hidden" id="ownerSyncMetaCard">
+          <div class="info-row">
+            <h4 style="margin:0">本机跨端同步状态</h4>
+            <span class="info-val" id="ownerSyncSpaceBadge" style="font-size:0.78rem; color:var(--green)"></span>
+          </div>
+          <div class="owner-sync-list" id="ownerSyncList"></div>
+        </div>
+
+        <div class="btn-row end">
+          <button type="button" class="btn btn-ghost" id="btnCenterModalDone">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast hidden" id="toast"></div>
 
   <script>
     (() => {
       "use strict";
-      const DATA = {"generatedAt":"2026-12-25","totals":{"subjects":7,"items":3483,"choices":3315,"flashcards":168,"contrastCards":62,"demoItems":110,"demoContrast":9},"contactTip":"如需获取「七科打包通票」或单科激活码，请联系 VX:k15779829635——Kaing-STUDIO（七科同站输入一次即可全科自动解锁）。","wechatId":"k15779829635","subjects":[{"id":"pharma","name":"药理学错题集","shortName":"药理学","codePrefix":"PH","color":"#1d6f6a","darkColor":"#5bc2ba","storageKey":"pharma_mistake_bank_v1","tagline":"39 章考纲全覆盖，含选择题与核心药物机制速记卡","repoSlug":"pharma-quiz","onlinePath":"/pharma-quiz/","localPath":"../药理学错题集/index.html","category":"basic","highlights":["39 章全考纲","168 速记卡","限时模拟考"],"totalItems":1248,"choiceCount":1080,"flashcardCount":168,"contrastCount":0,"cautionCount":0,"chapterCount":39,"chapters":["第一章 药理学总论——绪言","第二章 药物代谢动力学","第三章 药物效应动力学","第四章 影响药物效应的因素","第五章 传出神经系统药理概论","第六章 胆碱受体激动药","第七章 抗胆碱酯酶和胆碱酯酶复活药","第八章 M胆碱受体阻断药","第九章 N胆碱受体阻断药","第十章 肾上腺素受体激动药","第十一章 肾上腺素受体阻断药","第十五章 镇静催眠药和促觉醒药","第十六章 抗癫痫药和抗惊厥药","第十七章 治疗中枢神经系统退行性疾病药","第十八章 抗精神失常药","第十九章 中枢镇痛药","第二十章 解热镇痛抗炎药和抗痛风药","第二十一章 离子通道概论及钙通道阻滞药","第二十二章 抗心律失常药","第二十三章 作用于肾素-血管紧张素系统的药物","第二十四章 利尿药","第二十五章 抗高血压药","第二十六章 治疗心力衰竭的药物","第二十七章 抗心绞痛药","第二十九章 作用于血液及造血系统的药物","第三十章 影响自体活性物质的药物","第三十一章 作用于呼吸系统的药物","第三十二章 作用于消化系统的药物","第三十三章 子宫平滑肌兴奋药和抑制药","第三十五章 肾上腺皮质激素类药物","第三十六章 甲状腺激素及抗甲状腺药","第三十七章 治疗糖尿病的药物","第四十章 β-内酰胺类抗生素","第四十一章 大环内酯类、林可霉素类及多肽类抗生素","第四十二章 氨基糖苷类抗生素","第四十三章 四环素类及氯霉素类","第四十四章 人工合成抗菌药","第四十七章 抗结核药和抗麻风药","第四十九章 抗恶性肿瘤药"],"demoChoices":15,"demoFlashcards":5,"demoContrast":0,"updatedAt":"2026-12-14","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#1d6f6a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Rx</text>\n</svg>"},{"id":"pathophys","name":"病理生理学错题集","shortName":"病理生理学","codePrefix":"PP","color":"#8c3b4a","darkColor":"#e38b9b","storageKey":"pathophys_mistake_bank_v1","tagline":"发病机制与临床病例精析，直击酸碱、休克、缺氧与心衰","repoSlug":"pathophys-quiz","onlinePath":"/pathophys-quiz/","localPath":"../病理生理学错题集/index.html","category":"basic","highlights":["机制深解析","病例应用","限时模拟考"],"totalItems":787,"choiceCount":787,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":13,"chapters":["第一章 绪论","第二章 疾病概论","第三章 水、电解质代谢紊乱","第四章 酸碱平衡和酸碱平衡紊乱","第五章 缺氧","第六章 发热","第七章 应激","第八章 休克","第九章 凝血与抗凝血平衡紊乱（DIC）","第十四章 心功能不全","第十五章 肺功能不全","第十六章 肝功能不全","第十七章 肾功能不全"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-25","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#8c3b4a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Pp</text>\n</svg>"},{"id":"genetics","name":"医学遗传学错题集","shortName":"医学遗传学","codePrefix":"MG","color":"#4c4694","darkColor":"#9c96e8","storageKey":"genetics_mistake_bank_v1","tagline":"13 章考纲 + 人卫补充去重精校，含系谱图与遗传计算","repoSlug":"genetics-quiz","onlinePath":"/genetics-quiz/","localPath":"../医学遗传学错题集/index.html","category":"basic","highlights":["含高清系谱图","人卫补充去重","限时模拟考"],"totalItems":582,"choiceCount":582,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":13,"chapters":["绪论","第一章 基因突变与遗传多态性","第三章 单基因遗传","第四章 多基因遗传","第五章 群体遗传","第七章 人类染色体","第八章 染色体畸变","第九章 单基因病","第十二章 染色体病","第十四章 出生缺陷","第十七章 遗传病的诊断","第十八章 遗传病的治疗","第十九章 遗传咨询"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-18","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c4694\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M168 112 C168 184, 344 184, 344 256 C344 328, 168 328, 168 400\" stroke-width=\"24\"/>\n    <path d=\"M344 112 C344 184, 168 184, 168 256 C168 328, 344 328, 344 400\" stroke-width=\"24\" stroke-opacity=\"0.72\"/>\n    <line x1=\"186\" y1=\"146\" x2=\"326\" y2=\"146\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n    <line x1=\"214\" y1=\"194\" x2=\"298\" y2=\"194\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"214\" y1=\"318\" x2=\"298\" y2=\"318\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"186\" y1=\"366\" x2=\"326\" y2=\"366\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n  </g>\n</svg>"},{"id":"anatomy","name":"断层解剖学错题集","shortName":"断层解剖学","codePrefix":"SA","color":"#9b4a2c","darkColor":"#e59676","storageKey":"sectional_anatomy_mistake_bank_v1","tagline":"八次课后测试全录，含 29 道临床影像病例定位专攻","repoSlug":"anatomy-quiz","onlinePath":"/anatomy-quiz/","localPath":"../断层解剖学错题集/index.html","category":"basic","highlights":["八次测试全覆","29 临床影像定位","限时模拟考"],"totalItems":256,"choiceCount":256,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":8,"chapters":["第一次 · 断层解剖概述与颅脑体表定位","第二次 · 端脑沟回、基底核、侧脑室与脑池","第三次 · 颌面部","第四次 · 脑血管、鞍区与喉","第五次 · 颈部与胸部标志平面","第六次 · 肺与纵隔","第七次 · 肝与腹部标志平面","第八次 · 胰、肾与腹膜后间隙"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-16","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#9b4a2c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <ellipse cx=\"256\" cy=\"262\" rx=\"150\" ry=\"118\" stroke-width=\"22\"/>\n    <ellipse cx=\"256\" cy=\"262\" rx=\"88\" ry=\"66\" stroke-width=\"14\" stroke-opacity=\"0.7\"/>\n    <circle cx=\"256\" cy=\"262\" r=\"20\" fill=\"#ffffff\" stroke=\"none\"/>\n    <line x1=\"72\" y1=\"128\" x2=\"440\" y2=\"128\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n    <line x1=\"72\" y1=\"400\" x2=\"440\" y2=\"400\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n  </g>\n</svg>"},{"id":"xigai","name":"习概错题集","shortName":"习概","codePrefix":"XG","color":"#a8322d","darkColor":"#e87f7a","storageKey":"xigai_mistake_bank_v1","tagline":"15 专题单选 + 多选全解，配 22 组易混提法横向对比卡","repoSlug":"xigai-quiz","onlinePath":"/xigai-quiz/","localPath":"../习概错题集/index.html","category":"public","highlights":["单选 + 多选","22 组提法对比卡","A4 洁净打印"],"totalItems":204,"choiceCount":204,"flashcardCount":0,"contrastCount":22,"cautionCount":0,"chapterCount":15,"chapters":["导论与新时代历史方位","第二章 坚持和加强党的全面领导","第三章 坚持以人民为中心","第四章 中国式现代化与中华民族伟大复兴","第五章 全面深化改革开放","第六章 推动高质量发展与经济建设","第七章 社会主义现代化建设的教育、科技、人才战略","第八章 发展全过程人民民主","第九章 全面依法治国与法治中国建设","第十章 建设社会主义文化强国","第十一章 保障和改善民生与社会建设","第十二章 建设社会主义生态文明","第十三至十五章 国家安全、强军与“一国两制”","第十六章 中国特色大国外交和推动构建人类命运共同体","第十七章 全面从严治党与党的自我革命"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-19","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#a8322d\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 极简展开书卷 -->\n    <path d=\"M120 344 C156 320, 214 322, 256 348 C298 322, 356 320, 392 344 L392 192 C356 170, 298 172, 256 196 C214 172, 156 170, 120 192 Z\" stroke-width=\"20\"/>\n    <line x1=\"256\" y1=\"196\" x2=\"256\" y2=\"348\" stroke-width=\"16\" stroke-opacity=\"0.82\"/>\n    <line x1=\"158\" y1=\"234\" x2=\"220\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"158\" y1=\"274\" x2=\"216\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"292\" y1=\"234\" x2=\"354\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"296\" y1=\"274\" x2=\"354\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <!-- 顶部启明星徽 -->\n    <path d=\"M256 102 L267 132 L299 132 L273 150 L283 180 L256 162 L229 180 L239 150 L213 132 L245 132 Z\" fill=\"#ffffff\" stroke=\"none\"/>\n  </g>\n</svg>"},{"id":"preventive","name":"预防医学错题集","shortName":"预防医学","codePrefix":"PM","color":"#2f6b3c","darkColor":"#74c48a","storageKey":"preventive_mistake_bank_v1","tagline":"六次测试 + 考前补充 7 大专题，配 22 组公式与职业中毒卡","repoSlug":"preventive-quiz","onlinePath":"/preventive-quiz/","localPath":"../预防医学错题集/index.html","category":"public","highlights":["六测 + 考前补充","22 组公式概念卡","A4 洁净打印"],"totalItems":306,"choiceCount":306,"flashcardCount":0,"contrastCount":22,"cautionCount":12,"chapterCount":7,"chapters":["一、预防医学绪论、健康促进与临床预防服务","二、流行病学原理、研究方法与疾病监测","三、环境卫生学与环境污染","四、生物地球化学性疾病（地方病）","五、合理营养、身体活动与食品安全","六、职业卫生与职业病","七、儿少卫生、卫生服务与突发公卫事件"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-23","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2f6b3c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 公共卫生守护盾牌 -->\n    <path d=\"M256 96 L380 144 L380 250 C380 334, 326 390, 256 420 C186 390, 132 334, 132 250 L132 144 Z\" stroke-width=\"22\"/>\n    <!-- 医学守护十字 -->\n    <line x1=\"256\" y1=\"184\" x2=\"256\" y2=\"322\" stroke-width=\"24\"/>\n    <line x1=\"188\" y1=\"253\" x2=\"324\" y2=\"253\" stroke-width=\"24\"/>\n    <!-- 顶部生态嫩芽点缀 -->\n    <circle cx=\"256\" cy=\"140\" r=\"10\" fill=\"#ffffff\" stroke=\"none\" opacity=\"0.88\"/>\n  </g>\n</svg>"},{"id":"healthlaw","name":"卫生法规错题集","shortName":"卫生法规","codePrefix":"HL","color":"#2c5f63","darkColor":"#6ebcc2","storageKey":"healthlaw_mistake_bank_v1","tagline":"医疗损害与药品管理法精校，配 18 组法条对比卡与防盲从提示","repoSlug":"healthlaw-quiz","onlinePath":"/healthlaw-quiz/","localPath":"../卫生法规错题集/index.html","category":"public","highlights":["法条防盲从标注","18 组法条对比卡","A4 洁净打印"],"totalItems":100,"choiceCount":100,"flashcardCount":0,"contrastCount":18,"cautionCount":8,"chapterCount":2,"chapters":["五、医疗损害法律制度","六、药品管理法及其实施条例"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-23","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2c5f63\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 法典天平立柱与底座 -->\n    <line x1=\"256\" y1=\"108\" x2=\"256\" y2=\"394\" stroke-width=\"20\"/>\n    <line x1=\"178\" y1=\"394\" x2=\"334\" y2=\"394\" stroke-width=\"22\"/>\n    <!-- 天平横梁 -->\n    <line x1=\"128\" y1=\"176\" x2=\"384\" y2=\"176\" stroke-width=\"20\"/>\n    <!-- 顶部医法圆环 -->\n    <circle cx=\"256\" cy=\"128\" r=\"20\" stroke-width=\"16\"/>\n    <!-- 左秤盘 -->\n    <path d=\"M128 176 L92 268 L164 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M84 268 C94 300, 162 300, 172 268\" stroke-width=\"16\"/>\n    <!-- 右秤盘 -->\n    <path d=\"M384 176 L348 268 L420 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M340 268 C350 300, 418 300, 428 268\" stroke-width=\"16\"/>\n    <!-- 中央医学十字点缀 -->\n    <line x1=\"256\" y1=\"252\" x2=\"256\" y2=\"312\" stroke-width=\"18\"/>\n    <line x1=\"226\" y1=\"282\" x2=\"286\" y2=\"282\" stroke-width=\"18\"/>\n  </g>\n</svg>"}]};
+      const DATA = {"generatedAt":"2026-12-26","totals":{"subjects":7,"items":3483,"choices":3315,"flashcards":168,"contrastCards":62,"demoItems":110,"demoContrast":9},"contactTip":"如需获取「七科打包通票」或单科激活码，请联系 VX:k15779829635——Kaing-STUDIO（七科同站输入一次即可全科自动解锁）。","wechatId":"k15779829635","subjects":[{"id":"pharma","name":"药理学错题集","shortName":"药理学","codePrefix":"PH","color":"#1d6f6a","darkColor":"#5bc2ba","storageKey":"pharma_mistake_bank_v1","tagline":"39 章考纲全覆盖，含选择题与核心药物机制速记卡","repoSlug":"pharma-quiz","onlinePath":"/pharma-quiz/","localPath":"../药理学错题集/index.html","category":"basic","highlights":["39 章全考纲","168 速记卡","限时模拟考"],"totalItems":1248,"choiceCount":1080,"flashcardCount":168,"contrastCount":0,"cautionCount":0,"chapterCount":39,"chapters":["第一章 药理学总论——绪言","第二章 药物代谢动力学","第三章 药物效应动力学","第四章 影响药物效应的因素","第五章 传出神经系统药理概论","第六章 胆碱受体激动药","第七章 抗胆碱酯酶和胆碱酯酶复活药","第八章 M胆碱受体阻断药","第九章 N胆碱受体阻断药","第十章 肾上腺素受体激动药","第十一章 肾上腺素受体阻断药","第十五章 镇静催眠药和促觉醒药","第十六章 抗癫痫药和抗惊厥药","第十七章 治疗中枢神经系统退行性疾病药","第十八章 抗精神失常药","第十九章 中枢镇痛药","第二十章 解热镇痛抗炎药和抗痛风药","第二十一章 离子通道概论及钙通道阻滞药","第二十二章 抗心律失常药","第二十三章 作用于肾素-血管紧张素系统的药物","第二十四章 利尿药","第二十五章 抗高血压药","第二十六章 治疗心力衰竭的药物","第二十七章 抗心绞痛药","第二十九章 作用于血液及造血系统的药物","第三十章 影响自体活性物质的药物","第三十一章 作用于呼吸系统的药物","第三十二章 作用于消化系统的药物","第三十三章 子宫平滑肌兴奋药和抑制药","第三十五章 肾上腺皮质激素类药物","第三十六章 甲状腺激素及抗甲状腺药","第三十七章 治疗糖尿病的药物","第四十章 β-内酰胺类抗生素","第四十一章 大环内酯类、林可霉素类及多肽类抗生素","第四十二章 氨基糖苷类抗生素","第四十三章 四环素类及氯霉素类","第四十四章 人工合成抗菌药","第四十七章 抗结核药和抗麻风药","第四十九章 抗恶性肿瘤药"],"demoChoices":15,"demoFlashcards":5,"demoContrast":0,"updatedAt":"2026-12-14","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#1d6f6a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Rx</text>\n</svg>"},{"id":"pathophys","name":"病理生理学错题集","shortName":"病理生理学","codePrefix":"PP","color":"#8c3b4a","darkColor":"#e38b9b","storageKey":"pathophys_mistake_bank_v1","tagline":"发病机制与临床病例精析，直击酸碱、休克、缺氧与心衰","repoSlug":"pathophys-quiz","onlinePath":"/pathophys-quiz/","localPath":"../病理生理学错题集/index.html","category":"basic","highlights":["机制深解析","病例应用","限时模拟考"],"totalItems":787,"choiceCount":787,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":13,"chapters":["第一章 绪论","第二章 疾病概论","第三章 水、电解质代谢紊乱","第四章 酸碱平衡和酸碱平衡紊乱","第五章 缺氧","第六章 发热","第七章 应激","第八章 休克","第九章 凝血与抗凝血平衡紊乱（DIC）","第十四章 心功能不全","第十五章 肺功能不全","第十六章 肝功能不全","第十七章 肾功能不全"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-25","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#8c3b4a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Pp</text>\n</svg>"},{"id":"genetics","name":"医学遗传学错题集","shortName":"医学遗传学","codePrefix":"MG","color":"#4c4694","darkColor":"#9c96e8","storageKey":"genetics_mistake_bank_v1","tagline":"13 章考纲 + 人卫补充去重精校，含系谱图与遗传计算","repoSlug":"genetics-quiz","onlinePath":"/genetics-quiz/","localPath":"../医学遗传学错题集/index.html","category":"basic","highlights":["含高清系谱图","人卫补充去重","限时模拟考"],"totalItems":582,"choiceCount":582,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":13,"chapters":["绪论","第一章 基因突变与遗传多态性","第三章 单基因遗传","第四章 多基因遗传","第五章 群体遗传","第七章 人类染色体","第八章 染色体畸变","第九章 单基因病","第十二章 染色体病","第十四章 出生缺陷","第十七章 遗传病的诊断","第十八章 遗传病的治疗","第十九章 遗传咨询"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-18","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c4694\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M168 112 C168 184, 344 184, 344 256 C344 328, 168 328, 168 400\" stroke-width=\"24\"/>\n    <path d=\"M344 112 C344 184, 168 184, 168 256 C168 328, 344 328, 344 400\" stroke-width=\"24\" stroke-opacity=\"0.72\"/>\n    <line x1=\"186\" y1=\"146\" x2=\"326\" y2=\"146\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n    <line x1=\"214\" y1=\"194\" x2=\"298\" y2=\"194\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"214\" y1=\"318\" x2=\"298\" y2=\"318\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"186\" y1=\"366\" x2=\"326\" y2=\"366\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n  </g>\n</svg>"},{"id":"anatomy","name":"断层解剖学错题集","shortName":"断层解剖学","codePrefix":"SA","color":"#9b4a2c","darkColor":"#e59676","storageKey":"sectional_anatomy_mistake_bank_v1","tagline":"八次课后测试全录，含 29 道临床影像病例定位专攻","repoSlug":"anatomy-quiz","onlinePath":"/anatomy-quiz/","localPath":"../断层解剖学错题集/index.html","category":"basic","highlights":["八次测试全覆","29 临床影像定位","限时模拟考"],"totalItems":256,"choiceCount":256,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":8,"chapters":["第一次 · 断层解剖概述与颅脑体表定位","第二次 · 端脑沟回、基底核、侧脑室与脑池","第三次 · 颌面部","第四次 · 脑血管、鞍区与喉","第五次 · 颈部与胸部标志平面","第六次 · 肺与纵隔","第七次 · 肝与腹部标志平面","第八次 · 胰、肾与腹膜后间隙"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-16","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#9b4a2c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <ellipse cx=\"256\" cy=\"262\" rx=\"150\" ry=\"118\" stroke-width=\"22\"/>\n    <ellipse cx=\"256\" cy=\"262\" rx=\"88\" ry=\"66\" stroke-width=\"14\" stroke-opacity=\"0.7\"/>\n    <circle cx=\"256\" cy=\"262\" r=\"20\" fill=\"#ffffff\" stroke=\"none\"/>\n    <line x1=\"72\" y1=\"128\" x2=\"440\" y2=\"128\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n    <line x1=\"72\" y1=\"400\" x2=\"440\" y2=\"400\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n  </g>\n</svg>"},{"id":"xigai","name":"习概错题集","shortName":"习概","codePrefix":"XG","color":"#a8322d","darkColor":"#e87f7a","storageKey":"xigai_mistake_bank_v1","tagline":"15 专题单选 + 多选全解，配 22 组易混提法横向对比卡","repoSlug":"xigai-quiz","onlinePath":"/xigai-quiz/","localPath":"../习概错题集/index.html","category":"public","highlights":["单选 + 多选","22 组提法对比卡","A4 洁净打印"],"totalItems":204,"choiceCount":204,"flashcardCount":0,"contrastCount":22,"cautionCount":0,"chapterCount":15,"chapters":["导论与新时代历史方位","第二章 坚持和加强党的全面领导","第三章 坚持以人民为中心","第四章 中国式现代化与中华民族伟大复兴","第五章 全面深化改革开放","第六章 推动高质量发展与经济建设","第七章 社会主义现代化建设的教育、科技、人才战略","第八章 发展全过程人民民主","第九章 全面依法治国与法治中国建设","第十章 建设社会主义文化强国","第十一章 保障和改善民生与社会建设","第十二章 建设社会主义生态文明","第十三至十五章 国家安全、强军与“一国两制”","第十六章 中国特色大国外交和推动构建人类命运共同体","第十七章 全面从严治党与党的自我革命"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-19","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#a8322d\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 极简展开书卷 -->\n    <path d=\"M120 344 C156 320, 214 322, 256 348 C298 322, 356 320, 392 344 L392 192 C356 170, 298 172, 256 196 C214 172, 156 170, 120 192 Z\" stroke-width=\"20\"/>\n    <line x1=\"256\" y1=\"196\" x2=\"256\" y2=\"348\" stroke-width=\"16\" stroke-opacity=\"0.82\"/>\n    <line x1=\"158\" y1=\"234\" x2=\"220\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"158\" y1=\"274\" x2=\"216\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"292\" y1=\"234\" x2=\"354\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"296\" y1=\"274\" x2=\"354\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <!-- 顶部启明星徽 -->\n    <path d=\"M256 102 L267 132 L299 132 L273 150 L283 180 L256 162 L229 180 L239 150 L213 132 L245 132 Z\" fill=\"#ffffff\" stroke=\"none\"/>\n  </g>\n</svg>"},{"id":"preventive","name":"预防医学错题集","shortName":"预防医学","codePrefix":"PM","color":"#2f6b3c","darkColor":"#74c48a","storageKey":"preventive_mistake_bank_v1","tagline":"六次测试 + 考前补充 7 大专题，配 22 组公式与职业中毒卡","repoSlug":"preventive-quiz","onlinePath":"/preventive-quiz/","localPath":"../预防医学错题集/index.html","category":"public","highlights":["六测 + 考前补充","22 组公式概念卡","A4 洁净打印"],"totalItems":306,"choiceCount":306,"flashcardCount":0,"contrastCount":22,"cautionCount":12,"chapterCount":7,"chapters":["一、预防医学绪论、健康促进与临床预防服务","二、流行病学原理、研究方法与疾病监测","三、环境卫生学与环境污染","四、生物地球化学性疾病（地方病）","五、合理营养、身体活动与食品安全","六、职业卫生与职业病","七、儿少卫生、卫生服务与突发公卫事件"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-23","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2f6b3c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 公共卫生守护盾牌 -->\n    <path d=\"M256 96 L380 144 L380 250 C380 334, 326 390, 256 420 C186 390, 132 334, 132 250 L132 144 Z\" stroke-width=\"22\"/>\n    <!-- 医学守护十字 -->\n    <line x1=\"256\" y1=\"184\" x2=\"256\" y2=\"322\" stroke-width=\"24\"/>\n    <line x1=\"188\" y1=\"253\" x2=\"324\" y2=\"253\" stroke-width=\"24\"/>\n    <!-- 顶部生态嫩芽点缀 -->\n    <circle cx=\"256\" cy=\"140\" r=\"10\" fill=\"#ffffff\" stroke=\"none\" opacity=\"0.88\"/>\n  </g>\n</svg>"},{"id":"healthlaw","name":"卫生法规错题集","shortName":"卫生法规","codePrefix":"HL","color":"#2c5f63","darkColor":"#6ebcc2","storageKey":"healthlaw_mistake_bank_v1","tagline":"医疗损害与药品管理法精校，配 18 组法条对比卡与防盲从提示","repoSlug":"healthlaw-quiz","onlinePath":"/healthlaw-quiz/","localPath":"../卫生法规错题集/index.html","category":"public","highlights":["法条防盲从标注","18 组法条对比卡","A4 洁净打印"],"totalItems":100,"choiceCount":100,"flashcardCount":0,"contrastCount":18,"cautionCount":8,"chapterCount":2,"chapters":["五、医疗损害法律制度","六、药品管理法及其实施条例"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-23","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2c5f63\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 法典天平立柱与底座 -->\n    <line x1=\"256\" y1=\"108\" x2=\"256\" y2=\"394\" stroke-width=\"20\"/>\n    <line x1=\"178\" y1=\"394\" x2=\"334\" y2=\"394\" stroke-width=\"22\"/>\n    <!-- 天平横梁 -->\n    <line x1=\"128\" y1=\"176\" x2=\"384\" y2=\"176\" stroke-width=\"20\"/>\n    <!-- 顶部医法圆环 -->\n    <circle cx=\"256\" cy=\"128\" r=\"20\" stroke-width=\"16\"/>\n    <!-- 左秤盘 -->\n    <path d=\"M128 176 L92 268 L164 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M84 268 C94 300, 162 300, 172 268\" stroke-width=\"16\"/>\n    <!-- 右秤盘 -->\n    <path d=\"M384 176 L348 268 L420 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M340 268 C350 300, 418 300, 428 268\" stroke-width=\"16\"/>\n    <!-- 中央医学十字点缀 -->\n    <line x1=\"256\" y1=\"252\" x2=\"256\" y2=\"312\" stroke-width=\"18\"/>\n    <line x1=\"226\" y1=\"282\" x2=\"286\" y2=\"282\" stroke-width=\"18\"/>\n  </g>\n</svg>"}]};
       const THEME_KEY = "kaing_portal_theme_v1";
       const SHARED_CODE_KEY = "kaing_lic_shared_v1";
+      const OWNER_SYNC_META_KEY = "kaing_owner_cloud_meta_v1";
       const isLocalFile = location.protocol === "file:";
 
       let currentFilter = "all";
@@ -799,7 +1068,7 @@
         el.textContent = msg;
         el.classList.remove("hidden");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
       }
 
       function applyTheme(t) {
@@ -815,18 +1084,22 @@
           if (!raw) return null;
           const st = JSON.parse(raw);
           const prog = st && st.progress && typeof st.progress === "object" ? st.progress : {};
-          let mastered = 0, learning = 0, weak = 0, tested = 0, lastAt = 0;
+          const now = Date.now();
+          let mastered = 0, learning = 0, weak = 0, due = 0, tested = 0, lastAt = 0;
           Object.values(prog).forEach((p) => {
             if (!p || typeof p !== "object") return;
             if (p.status === "mastered") mastered += 1;
             else if (p.status === "learning") learning += 1;
             else if (p.status === "weak") weak += 1;
+            if (p.status === "weak" || (p.nextReviewAt && Number(p.nextReviewAt) <= now && p.status !== "mastered")) {
+              due += 1;
+            }
             if (p.lastTestedAt) {
               tested += 1;
               if (p.lastTestedAt > lastAt) lastAt = p.lastTestedAt;
             }
           });
-          return { mastered, learning, weak, tested, lastAt };
+          return { mastered, learning, weak, due, tested, lastAt };
         } catch (_) {
           return null;
         }
@@ -849,36 +1122,49 @@
         return isLocalFile ? s.localPath : s.onlinePath;
       }
 
+      function formatShortTime(ts) {
+        if (!ts) return "未记录";
+        const d = new Date(ts);
+        const pad = (n) => String(n).padStart(2, "0");
+        return pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+
       function renderAll() {
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         const lic = readLicenseSummary();
         const licPill = document.getElementById("globalLicPill");
         const licText = document.getElementById("globalLicText");
+        const heroStartBtn = document.getElementById("btnHeroStart");
 
         if (lic.sharedCode) {
           licPill.classList.add("is-unlocked");
           licText.textContent = lic.sharedCode.startsWith("ALL-")
-            ? "已保存全 " + DATA.totals.subjects + " 科通票 · 点科自动解锁"
-            : "已保存全科专属授权 · 点科自动解锁";
+            ? "已解锁全 " + DATA.totals.subjects + " 科通票 · 管理"
+            : "已解锁全科完整版 · 管理";
+          if (heroStartBtn) heroStartBtn.textContent = "选择学科开始自测 ↓";
         } else if (lic.singleUnlocked.size > 0) {
           licPill.classList.add("is-unlocked");
-          licText.textContent = "已解锁 " + lic.singleUnlocked.size + " 科单科版 · 其余开放免费试刷";
+          licText.textContent = "已解锁 " + lic.singleUnlocked.size + " 科 · 管理";
+          if (heroStartBtn) heroStartBtn.textContent = "选择学科开始自测 ↓";
         } else {
           licPill.classList.remove("is-unlocked");
-          licText.textContent = "全部 " + DATA.totals.subjects + " 科均开放免费精选试刷";
+          licText.textContent = "全 " + DATA.totals.subjects + " 科开放免费试刷";
+          if (heroStartBtn) heroStartBtn.textContent = "选科直接免费试刷 ↓";
         }
 
         let totalMastered = 0;
         let totalTested = 0;
         let totalWeak = 0;
+        let totalDue = 0;
         let recentSubject = null;
         let recentAt = 0;
 
         const enriched = DATA.subjects.map((s) => {
-          const p = readSubjectProgress(s.storageKey) || { mastered: 0, learning: 0, weak: 0, tested: 0, lastAt: 0 };
+          const p = readSubjectProgress(s.storageKey) || { mastered: 0, learning: 0, weak: 0, due: 0, tested: 0, lastAt: 0 };
           totalMastered += p.mastered;
           totalTested += p.tested;
           totalWeak += p.weak;
+          totalDue += p.due;
           if (p.lastAt > recentAt) {
             recentAt = p.lastAt;
             recentSubject = { s, p };
@@ -891,8 +1177,8 @@
         document.getElementById("myProgVal").textContent = totalPct + "%";
         document.getElementById("myProgSub").textContent =
           totalTested > 0
-            ? "已掌握 " + totalMastered + " 题 · 累计练过 " + totalTested + " 题" + (totalWeak ? " · 薄弱 " + totalWeak : "")
-            : "尚无作答记录，选一科开始首测吧";
+            ? "已掌握 " + totalMastered + " · 薄弱 " + totalWeak + (totalDue ? " · 待复习 " + totalDue : "")
+            : "选一科直接开刷，进度自动汇总";
 
         const contWrap = document.getElementById("continueWrap");
         if (recentSubject) {
@@ -902,8 +1188,12 @@
           contWrap.innerHTML =
             '<div class="continue-bar" style="--continue-accent:' + accent + '">' +
               '<div>' +
-                '<div class="continue-title">继续上次复习：' + s.name + '</div>' +
-                '<div class="continue-sub">已掌握 ' + p.mastered + ' / ' + s.totalItems + ' 题' + (p.weak ? ' · 当前薄弱 ' + p.weak + ' 题待攻克' : ' · 保持节奏，继续推进') + '</div>' +
+                '<span class="continue-kicker">上次复习进度</span>' +
+                '<div class="continue-title">继续复习：' + s.name + '</div>' +
+                '<div class="continue-sub">已掌握 ' + p.mastered + ' / ' + s.totalItems + ' 题' +
+                  (p.weak ? ' · 薄弱 ' + p.weak + ' 题' : '') +
+                  (p.due ? ' · 今日待复习 ' + p.due + ' 题' : '') +
+                '</div>' +
               '</div>' +
               '<a class="btn btn-primary" href="' + getHref(s) + '">立即继续 →</a>' +
             '</div>';
@@ -911,7 +1201,7 @@
           contWrap.classList.add("hidden");
         }
 
-        const tokens = searchQuery.trim().toLowerCase().split(/[s,，、;；]+/).filter(Boolean);
+        const tokens = searchQuery.trim().toLowerCase().split(/[\s,，、;；]+/).filter(Boolean);
         const filtered = enriched
           .filter(({ s }) => {
             if (currentFilter === "all") return true;
@@ -964,9 +1254,15 @@
           countParts.push(s.chapterCount + " 章/专题");
 
           const badgeText = isUnlocked ? "✓ 已授权完整版" : ("免费试刷 " + (s.demoChoices + s.demoFlashcards) + " 题");
-          const progLabel = p.tested > 0
-            ? "已掌握 " + p.mastered + " / " + s.totalItems + (p.weak ? " · 薄弱 " + p.weak : "")
-            : "待首测 · 含解析 / 易混辨析 / 速记口诀";
+          let progHtml = "";
+          if (p.tested > 0) {
+            progHtml =
+              '<span>已掌握 <strong>' + p.mastered + '</strong>/' + s.totalItems + '</span>' +
+              (p.weak > 0 ? '<span class="sc-weak-num">薄弱 ' + p.weak + '</span>' : '') +
+              (p.due > 0 ? '<span class="sc-due-num">今日待复习 ' + p.due + '</span>' : '');
+          } else {
+            progHtml = '<span>待首测 · 含解析 / 易混辨析 / 速记口诀</span>';
+          }
           const hitHtml = hitChapters && hitChapters.length > 0
             ? '<div class="sc-hit-chapters"><strong>命中章节：</strong>' +
                 escapeHtml(hitChapters.slice(0, 2).join(" ｜ ")) +
@@ -991,7 +1287,7 @@
               '<div class="sc-tags">' + s.highlights.map((h) => '<span class="sc-tag">' + h + '</span>').join("") + '</div>' +
               '<div class="sc-foot">' +
                 '<div class="sc-prog-wrap">' +
-                  '<div class="sc-prog-text">' + progLabel + '</div>' +
+                  '<div class="sc-prog-text">' + progHtml + '</div>' +
                   '<div class="sc-mini-bar">' +
                     '<div class="sc-bar-m" style="width:' + mPct + '%"></div>' +
                     '<div class="sc-bar-l" style="width:' + lPct + '%"></div>' +
@@ -1005,20 +1301,271 @@
         }).join("");
       }
 
+      // ==================== 弹窗 1：通票规则与微信 ====================
+      function openBuyModal() {
+        document.getElementById("portalBuyModal").classList.remove("hidden");
+      }
+      function closeBuyModal() {
+        document.getElementById("portalBuyModal").classList.add("hidden");
+      }
+
       function copyWechat() {
         const text = DATA.wechatId;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text)
-            .then(() => showToast("已复制微信号 " + text + "，备注「错题集」获取通票"))
+            .then(() => showToast("已复制微信号 " + text + "，添加时请备注「错题集」"))
             .catch(() => showToast("请添加微信：" + text + "（备注错题集）"));
         } else {
           showToast("请添加微信：" + text + "（备注错题集）");
         }
       }
 
-      document.getElementById("contactTipText").textContent = DATA.contactTip;
-      document.getElementById("btnCopyContact").addEventListener("click", copyWechat);
-      document.getElementById("btnCopyWechat").addEventListener("click", copyWechat);
+      // ==================== 弹窗 2：本机授权与全七科纯学习进度备份中心 ====================
+      function openCenterModal() {
+        const lic = readLicenseSummary();
+        const statusEl = document.getElementById("centerLicStatus");
+        const scopeEl = document.getElementById("centerLicScope");
+        const logoutBtn = document.getElementById("btnCenterLogout");
+        const logoutConfirm = document.getElementById("centerLogoutConfirm");
+        logoutConfirm.classList.add("hidden");
+
+        const hasAnyLic = Boolean(lic.sharedCode) || lic.singleUnlocked.size > 0;
+        logoutBtn.classList.toggle("hidden", !hasAnyLic);
+
+        if (lic.sharedCode) {
+          statusEl.textContent = lic.sharedCode.startsWith("ALL-")
+            ? "全 " + DATA.totals.subjects + " 科通票（已激活）"
+            : "全科完整版（已激活）";
+          scopeEl.textContent = "全部 " + DATA.totals.subjects + " 科免密全解";
+        } else if (lic.singleUnlocked.size > 0) {
+          const names = DATA.subjects.filter((s) => lic.singleUnlocked.has(s.id)).map((s) => s.shortName);
+          statusEl.textContent = "单科授权版（" + names.length + " 科）";
+          scopeEl.textContent = names.join("、");
+        } else {
+          statusEl.textContent = "免费精选试刷版";
+          scopeEl.textContent = "全 " + DATA.totals.subjects + " 科精选体验题";
+        }
+
+        let totalTested = 0, totalMastered = 0, totalFav = 0;
+        DATA.subjects.forEach((s) => {
+          try {
+            const raw = localStorage.getItem(s.storageKey);
+            if (!raw) return;
+            const st = JSON.parse(raw);
+            const prog = st && st.progress && typeof st.progress === "object" ? st.progress : {};
+            Object.values(prog).forEach((p) => {
+              if (!p) return;
+              if (p.lastTestedAt) totalTested += 1;
+              if (p.status === "mastered") totalMastered += 1;
+            });
+            const favs = st && st.favorites && typeof st.favorites === "object" ? st.favorites : {};
+            Object.values(favs).forEach((fv) => {
+              if (fv === true || (fv && fv.v)) totalFav += 1;
+            });
+          } catch (_) {}
+        });
+        document.getElementById("centerProgSummary").textContent =
+          "累计练过 " + totalTested + " 题 · 已掌握 " + totalMastered + " 题 · 收藏 " + totalFav + " 题";
+
+        // 站长隐藏态：仅当本机留有同步元信息时才低调展示，普通买家完全不可见
+        const ownerCard = document.getElementById("ownerSyncMetaCard");
+        try {
+          const metaRaw = localStorage.getItem(OWNER_SYNC_META_KEY);
+          if (metaRaw) {
+            const meta = JSON.parse(metaRaw);
+            if (meta && meta.badge && meta.subjects) {
+              document.getElementById("ownerSyncSpaceBadge").textContent = "空间 #" + meta.badge;
+              const rows = DATA.subjects.map((s) => {
+                const rec = meta.subjects[s.id];
+                const right = rec
+                  ? (rec.count + " 条 · " + formatShortTime(rec.lastSyncAt))
+                  : "点此进科自动衔接";
+                return '<a class="owner-sync-item" href="' + getHref(s) + '"><span>' + escapeHtml(s.shortName) + '</span><span>' + escapeHtml(right) + '</span></a>';
+              }).join("");
+              document.getElementById("ownerSyncList").innerHTML = rows;
+              ownerCard.classList.remove("hidden");
+            } else {
+              ownerCard.classList.add("hidden");
+            }
+          } else {
+            ownerCard.classList.add("hidden");
+          }
+        } catch (_) {
+          ownerCard.classList.add("hidden");
+        }
+
+        document.getElementById("portalCenterModal").classList.remove("hidden");
+      }
+
+      function closeCenterModal() {
+        document.getElementById("portalCenterModal").classList.add("hidden");
+      }
+
+      function clearAllLocalLicenses() {
+        try {
+          const keys = [];
+          for (let i = 0; i < localStorage.length; i += 1) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith("kaing_lic_")) keys.push(k);
+          }
+          keys.forEach((k) => localStorage.removeItem(k));
+        } catch (_) {}
+        renderAll();
+        openCenterModal();
+        showToast("已退出本机全部授权，所有刷题进度均完整保留");
+      }
+
+      function exportAllSubjectsProgress() {
+        const subjectsDump = {};
+        let totalRecords = 0;
+        DATA.subjects.forEach((s) => {
+          try {
+            const raw = localStorage.getItem(s.storageKey);
+            if (!raw) return;
+            const st = JSON.parse(raw);
+            if (!st || typeof st !== "object") return;
+            // 严格仅导出纯学习进度与收藏（绝对不包含任何题库明文！）
+            const prog = st.progress && typeof st.progress === "object" ? st.progress : {};
+            const favs = st.favorites && typeof st.favorites === "object" ? st.favorites : {};
+            const del = Array.isArray(st.deletedIds) ? st.deletedIds : [];
+            const cnt = Object.keys(prog).length;
+            if (cnt > 0 || Object.keys(favs).length > 0 || del.length > 0) {
+              subjectsDump[s.id] = {
+                storageKey: s.storageKey,
+                progress: prog,
+                favorites: favs,
+                deletedIds: del
+              };
+              totalRecords += cnt;
+            }
+          } catch (_) {}
+        });
+
+        const payload = {
+          format: "kaing-all-progress-v1",
+          exportedAt: new Date().toISOString(),
+          subjectsCount: Object.keys(subjectsDump).length,
+          totalRecords,
+          subjects: subjectsDump
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "kaing-progress-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("已导出全科纯进度备份（共 " + totalRecords + " 条记录）");
+      }
+
+      function importAllSubjectsProgress(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || parsed.format !== "kaing-all-progress-v1" || !parsed.subjects || typeof parsed.subjects !== "object") {
+              throw new Error("备份文件格式不正确，请选择从总门户导出的 kaing-progress-backup-*.json");
+            }
+            const subMap = new Map(DATA.subjects.map((s) => [s.id, s]));
+            let mergedSubjects = 0;
+            let mergedRecords = 0;
+
+            Object.entries(parsed.subjects).forEach(([subId, dump]) => {
+              const s = subMap.get(subId);
+              if (!s || !dump || typeof dump !== "object") return;
+              let existing = {};
+              try {
+                const raw = localStorage.getItem(s.storageKey);
+                if (raw) existing = JSON.parse(raw) || {};
+              } catch (_) {}
+              const curProg = existing.progress && typeof existing.progress === "object" ? existing.progress : {};
+              const incProg = dump.progress && typeof dump.progress === "object" ? dump.progress : {};
+              Object.entries(incProg).forEach(([qid, inc]) => {
+                if (!inc || typeof inc !== "object") return;
+                const cur = curProg[qid];
+                if (!cur || Number(inc.lastTestedAt || 0) >= Number(cur.lastTestedAt || 0)) {
+                  curProg[qid] = {
+                    ...cur,
+                    ...inc,
+                    note: (inc.note && String(inc.note).trim()) ? inc.note : ((cur && cur.note) || ""),
+                    mistakeTags: (Array.isArray(inc.mistakeTags) && inc.mistakeTags.length) ? inc.mistakeTags : ((cur && cur.mistakeTags) || [])
+                  };
+                  mergedRecords += 1;
+                }
+              });
+
+              const curFav = existing.favorites && typeof existing.favorites === "object" ? existing.favorites : {};
+              const incFav = dump.favorites && typeof dump.favorites === "object" ? dump.favorites : {};
+              Object.entries(incFav).forEach(([qid, val]) => {
+                const incObj = val === true ? { v: true, t: 1 } : (val && typeof val === "object" ? val : null);
+                if (!incObj) return;
+                const curObj = curFav[qid] === true ? { v: true, t: 1 } : (curFav[qid] && typeof curFav[qid] === "object" ? curFav[qid] : null);
+                if (!curObj || Number(incObj.t || 0) >= Number(curObj.t || 0)) {
+                  curFav[qid] = incObj;
+                }
+              });
+
+              const curDel = Array.isArray(existing.deletedIds) ? existing.deletedIds : [];
+              const incDel = Array.isArray(dump.deletedIds) ? dump.deletedIds : [];
+              existing.progress = curProg;
+              existing.favorites = curFav;
+              existing.deletedIds = Array.from(new Set([...curDel, ...incDel]));
+              localStorage.setItem(s.storageKey, JSON.stringify(existing));
+              mergedSubjects += 1;
+            });
+
+            renderAll();
+            openCenterModal();
+            showToast("恢复成功！已智能合并 " + mergedSubjects + " 科共 " + mergedRecords + " 条学习进度");
+          } catch (err) {
+            showToast("导入失败：" + ((err && err.message) || "文件无法解析"));
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      document.getElementById("btnOpenBuyModal").addEventListener("click", openBuyModal);
+      document.getElementById("btnFooterBuy").addEventListener("click", openBuyModal);
+      document.getElementById("btnCloseBuyModal").addEventListener("click", closeBuyModal);
+      document.getElementById("btnBuyModalDone").addEventListener("click", closeBuyModal);
+      document.getElementById("btnModalCopyWx").addEventListener("click", copyWechat);
+      document.getElementById("portalBuyModal").addEventListener("click", (e) => {
+        if (e.target.id === "portalBuyModal") closeBuyModal();
+      });
+
+      document.getElementById("btnOpenCenterModal").addEventListener("click", openCenterModal);
+      document.getElementById("btnHeroCenter").addEventListener("click", openCenterModal);
+      document.getElementById("globalLicPill").addEventListener("click", openCenterModal);
+      document.getElementById("btnCloseCenterModal").addEventListener("click", closeCenterModal);
+      document.getElementById("btnCenterModalDone").addEventListener("click", closeCenterModal);
+      document.getElementById("portalCenterModal").addEventListener("click", (e) => {
+        if (e.target.id === "portalCenterModal") closeCenterModal();
+      });
+
+      document.getElementById("btnCenterLogout").addEventListener("click", () => {
+        document.getElementById("centerLogoutConfirm").classList.toggle("hidden");
+      });
+      document.getElementById("btnCancelCenterLogout").addEventListener("click", () => {
+        document.getElementById("centerLogoutConfirm").classList.add("hidden");
+      });
+      document.getElementById("btnConfirmCenterLogout").addEventListener("click", clearAllLocalLicenses);
+      document.getElementById("btnExportAllProgress").addEventListener("click", exportAllSubjectsProgress);
+      document.getElementById("inputImportAllProgress").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) importAllSubjectsProgress(f);
+        e.target.value = "";
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeBuyModal();
+          closeCenterModal();
+        }
+      });
+
       document.getElementById("btnTheme").addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme");
         applyTheme(cur === "dark" ? "light" : "dark");
