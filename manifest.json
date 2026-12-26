@@ -1,7 +1,7 @@
 {
   "name": "凯境 · 全 7 科主动回忆自测总门户",
   "short_name": "凯境自测台",
-  "description": "覆盖全 7 科累计 3173 题与 62 组易混对比卡的主动回忆刷题门户",
+  "description": "覆盖全 7 科累计 3189 题与 62 组易混对比卡的主动回忆刷题门户",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f6f4ef",
