@@ -869,6 +869,27 @@
       padding: 5px 9px;
       border-radius: 7px;
     }
+    .portal-chunk-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .portal-chunk-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .portal-chunk-btn.is-copied {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-soft);
+    }
     .code-transfer-textarea {
       width: 100%;
       min-height: 88px;
@@ -1184,6 +1205,7 @@
 
           <div class="code-transfer-box hidden" id="portalCodeExportBox">
             <div class="code-transfer-meta" id="portalCodeExportMeta"></div>
+            <div class="portal-chunk-bar hidden" id="portalExportChunkBar"></div>
             <textarea class="code-transfer-textarea" id="portalExportCodeText" readonly></textarea>
             <div class="btn-row end">
               <button type="button" class="btn btn-ghost btn-sm" id="btnCloseCodeExportBox">收起</button>
@@ -1192,8 +1214,9 @@
           </div>
 
           <div class="code-transfer-box hidden" id="portalCodeImportBox">
-            <div style="font-size:0.79rem; color:var(--text-secondary);">粘贴在微信或另一台设备复制的进度口令（同时支持总门户全科口令与各科单科口令）：</div>
-            <textarea class="code-transfer-textarea" id="portalImportCodeText" placeholder="在此长按粘贴 KAING_ALL_V2:... 或 KAING_S2:... 进度口令"></textarea>
+            <div style="font-size:0.79rem; color:var(--text-secondary);">粘贴在微信或另一台设备复制的进度口令（支持总门户全科口令、各科单科口令及多段口令逐段粘贴，与激活码无关）：</div>
+            <div class="code-transfer-meta hidden" id="portalImportChunkHint"></div>
+            <textarea class="code-transfer-textarea" id="portalImportCodeText" placeholder="在此长按粘贴进度口令（如有多段，可一次性全贴或一段一段粘贴）"></textarea>
             <div class="btn-row end">
               <button type="button" class="btn btn-ghost btn-sm" id="btnCloseCodeImportBox">取消</button>
               <button type="button" class="btn btn-primary btn-sm" id="btnConfirmImportAllCode">立即智能合并恢复</button>
@@ -1793,7 +1816,47 @@
         showToast("已退出本机全部授权，所有刷题进度均完整保留");
       }
 
-      // ==================== 微信专用全科压缩进度口令（与全 7 科 V2/V1 100% 互通） ====================
+      // ==================== 微信专用 V3 极简压缩全科进度口令（防微信截断自动分段 + 完整度校验） ====================
+      const WX_SAFE_LIMIT = 2800;
+      let portalImportChunkBuf = { tag: "", total: 0, parts: {} };
+
+      function crc16Hex(str) {
+        let h = 0x811c9dc5;
+        for (let i = 0; i < str.length; i += 1) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        return ((h >>> 0) & 0xffff).toString(16).toUpperCase().padStart(4, "0");
+      }
+
+      function splitIntoWxChunks(fullCode) {
+        if (!fullCode || fullCode.length <= WX_SAFE_LIMIT) return [fullCode];
+        const tag = crc16Hex(fullCode);
+        const bodyMax = WX_SAFE_LIMIT - 22;
+        const total = Math.ceil(fullCode.length / bodyMax);
+        const parts = [];
+        for (let i = 0; i < total; i += 1) {
+          parts.push("KAING_P:" + (i + 1) + "/" + total + ":" + tag + ":" + fullCode.slice(i * bodyMax, (i + 1) * bodyMax));
+        }
+        return parts;
+      }
+
+      function unwrapIntegrity(token) {
+        const tildeIdx = token.lastIndexOf("~");
+        if (tildeIdx > 0 && /^~[0-9A-F]{4}$/i.test(token.slice(tildeIdx))) {
+          const core = token.slice(0, tildeIdx);
+          const sum = token.slice(tildeIdx + 1).toUpperCase();
+          if (crc16Hex(core) !== sum) {
+            throw new Error("进度口令不完整（可能被微信超长消息自动截断或未全选复制），请回到原设备重新完整复制");
+          }
+          return core;
+        }
+        if (/^KAING_(?:ALL_V3|S3)P?:/.test(token)) {
+          throw new Error("进度口令末尾缺失（可能被微信截断），请使用原设备的「分段复制」逐段发送再粘贴");
+        }
+        return token;
+      }
+
       function bytesToBase64Url(u8) {
         let bin = "";
         const chunk = 0x8000;
@@ -1804,9 +1867,17 @@
       }
 
       function base64UrlToBytes(b64u) {
-        let s = String(b64u || "").replace(/-/g, "+").replace(/_/g, "/");
+        let s = String(b64u || "").replace(/-/g, "+").replace(/_/g, "/").replace(/[^A-Za-z0-9+/=]/g, "");
+        if (!s || s.length % 4 === 1) {
+          throw new Error("进度口令不完整（可能被微信超长消息自动截断或未全选复制），请回到原设备重新复制发送");
+        }
         while (s.length % 4) s += "=";
-        const bin = atob(s);
+        let bin;
+        try {
+          bin = atob(s);
+        } catch (_) {
+          throw new Error("进度口令不完整或格式受损（可能被微信截断），请回到原设备重新完整复制");
+        }
         const out = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
         return out;
@@ -1836,29 +1907,40 @@
       }
 
       function packSubjectCompact(st) {
-        const pOut = {};
+        const entries = [];
         Object.entries((st && st.progress) || {}).forEach(([qid, rec]) => {
           if (!rec || typeof rec !== "object") return;
           const stIdx = Math.max(0, STATUS_LIST.indexOf(rec.status || "untested"));
-          const streak = Number(rec.streak || 0) || 0;
-          const cc = Number(rec.correctCount || 0) || 0;
-          const wc = Number(rec.wrongCount || 0) || 0;
-          const lastSec = rec.lastTestedAt ? Math.floor(Number(rec.lastTestedAt) / 1000) : 0;
-          const nextSec = rec.nextReviewAt ? Math.floor(Number(rec.nextReviewAt) / 1000) : 0;
+          const streak = Math.max(0, Number(rec.streak || 0) || 0);
+          const cc = Math.max(0, Number(rec.correctCount || 0) || 0);
+          const wc = Math.max(0, Number(rec.wrongCount || 0) || 0);
+          const lastMin = rec.lastTestedAt ? Math.round(Number(rec.lastTestedAt) / 60000) : 0;
+          const nextHrs =
+            rec.lastTestedAt && rec.nextReviewAt
+              ? Math.max(0, Math.round((Number(rec.nextReviewAt) - Number(rec.lastTestedAt)) / 3600000))
+              : 0;
           const tags = Array.isArray(rec.mistakeTags) ? rec.mistakeTags.filter(Boolean) : [];
           const note = rec.note ? String(rec.note).trim() : "";
-          const row = [stIdx, streak, cc, wc, lastSec, nextSec];
-          if (note) row.push(tags, note);
-          else if (tags.length > 0) row.push(tags);
-          pOut[qid] = row;
+          entries.push({ id: qid, st: stIdx, sk: streak, cc, wc, lm: lastMin, nh: nextHrs, tg: tags, nt: note });
+        });
+        entries.sort((a, b) => a.lm - b.lm);
+
+        const baseMin = entries.length > 0 ? entries[0].lm : Math.floor(Date.now() / 60000);
+        const dm = [];
+        const tgMap = {};
+        const ntMap = {};
+        entries.forEach((e, idx) => {
+          dm.push(idx === 0 ? 0 : e.lm - entries[idx - 1].lm);
+          if (e.tg.length > 0) tgMap[idx] = e.tg;
+          if (e.nt) ntMap[idx] = e.nt;
         });
 
         const fOut = [];
         Object.entries((st && st.favorites) || {}).forEach(([qid, fv]) => {
           if (!qid) return;
-          const obj = fv === true ? { v: true, t: 1000 } : (fv && typeof fv === "object" ? fv : null);
+          const obj = fv === true ? { v: true, t: 60000 } : (fv && typeof fv === "object" ? fv : null);
           if (obj && (obj.v || obj.t)) {
-            fOut.push([qid, obj.v ? 1 : 0, obj.t ? Math.floor(Number(obj.t) / 1000) : 0]);
+            fOut.push([qid, obj.v ? 1 : 0, obj.t ? Math.round(Number(obj.t) / 60000) : 0]);
           }
         });
 
@@ -1871,42 +1953,86 @@
         });
 
         const del = Array.isArray(st && st.deletedIds) ? st.deletedIds : [];
-        const hasAny = Object.keys(pOut).length > 0 || fOut.length > 0 || del.length > 0 || Object.keys(dyOut).length > 0;
+        const hasAny = entries.length > 0 || fOut.length > 0 || del.length > 0 || Object.keys(dyOut).length > 0;
         if (!hasAny) return null;
-        const out = { p: pOut };
+        const out = {
+          v: 3,
+          bm: baseMin,
+          i: entries.map((e) => e.id).join("\n"),
+          st: entries.map((e) => e.st).join(""),
+          sk: entries.map((e) => Math.min(35, e.sk).toString(36)).join(""),
+          cc: entries.map((e) => e.cc.toString(36)).join(","),
+          wc: entries.map((e) => e.wc.toString(36)).join(","),
+          dm: dm.join(","),
+          nh: entries.map((e) => e.nh.toString(36)).join(",")
+        };
+        if (Object.keys(tgMap).length > 0) out.tg = tgMap;
+        if (Object.keys(ntMap).length > 0) out.nt = ntMap;
         if (fOut.length > 0) out.f = fOut;
         if (del.length > 0) out.d = del;
         if (Object.keys(dyOut).length > 0) out.dy = dyOut;
-        return out;
+        return { packed: out, recordCount: entries.length };
       }
 
       function unpackSubjectDump(raw) {
         const progress = {};
-        Object.entries((raw && (raw.p || raw.progress)) || {}).forEach(([qid, rec]) => {
-          if (Array.isArray(rec)) {
-            const lastSec = Number(rec[4] || 0);
-            const nextSec = Number(rec[5] || 0);
+        const isV3 = Boolean(raw && (raw.v === 3 || typeof raw.i === "string"));
+        if (raw && typeof raw.i === "string" && raw.i) {
+          const ids = raw.i.split("\n");
+          const stStr = String(raw.st || "");
+          const skStr = String(raw.sk || "");
+          const ccArr = String(raw.cc || "").split(",");
+          const wcArr = String(raw.wc || "").split(",");
+          const dmArr = String(raw.dm || "").split(",");
+          const nhArr = String(raw.nh || "").split(",");
+          const tgMap = raw.tg || {};
+          const ntMap = raw.nt || {};
+          let curMin = Number(raw.bm || 0);
+          ids.forEach((qid, idx) => {
+            if (!qid) return;
+            curMin += Number(dmArr[idx] || 0);
+            const lastTs = curMin > 0 ? curMin * 60000 : null;
+            const nh = parseInt(nhArr[idx] || "0", 36) || 0;
+            const nextTs = lastTs && nh > 0 ? lastTs + nh * 3600000 : null;
             progress[qid] = {
-              status: STATUS_LIST[Number(rec[0]) || 0] || "untested",
-              streak: Number(rec[1] || 0) || 0,
-              correctCount: Number(rec[2] || 0) || 0,
-              wrongCount: Number(rec[3] || 0) || 0,
-              lastTestedAt: lastSec ? lastSec * 1000 : null,
-              nextReviewAt: nextSec ? nextSec * 1000 : null,
-              mistakeTags: Array.isArray(rec[6]) ? rec[6] : [],
-              note: typeof rec[7] === "string" ? rec[7] : ""
+              status: STATUS_LIST[Number(stStr[idx]) || 0] || "untested",
+              streak: parseInt(skStr[idx] || "0", 36) || 0,
+              correctCount: parseInt(ccArr[idx] || "0", 36) || 0,
+              wrongCount: parseInt(wcArr[idx] || "0", 36) || 0,
+              lastTestedAt: lastTs,
+              nextReviewAt: nextTs,
+              mistakeTags: Array.isArray(tgMap[idx]) ? tgMap[idx] : [],
+              note: typeof ntMap[idx] === "string" ? ntMap[idx] : ""
             };
-          } else if (rec && typeof rec === "object") {
-            progress[qid] = rec;
-          }
-        });
+          });
+        } else {
+          Object.entries((raw && (raw.p || raw.progress)) || {}).forEach(([qid, rec]) => {
+            if (Array.isArray(rec)) {
+              const lastSec = Number(rec[4] || 0);
+              const nextSec = Number(rec[5] || 0);
+              progress[qid] = {
+                status: STATUS_LIST[Number(rec[0]) || 0] || "untested",
+                streak: Number(rec[1] || 0) || 0,
+                correctCount: Number(rec[2] || 0) || 0,
+                wrongCount: Number(rec[3] || 0) || 0,
+                lastTestedAt: lastSec ? lastSec * 1000 : null,
+                nextReviewAt: nextSec ? nextSec * 1000 : null,
+                mistakeTags: Array.isArray(rec[6]) ? rec[6] : [],
+                note: typeof rec[7] === "string" ? rec[7] : ""
+              };
+            } else if (rec && typeof rec === "object") {
+              progress[qid] = rec;
+            }
+          });
+        }
 
         const favorites = {};
         const fRaw = raw && (raw.f || raw.favorites);
         if (Array.isArray(fRaw)) {
+          const mul = isV3 ? 60000 : 1000;
           fRaw.forEach((row) => {
             if (!Array.isArray(row) || !row[0]) return;
-            favorites[row[0]] = { v: Boolean(row[1]), t: Number(row[2] || 0) * 1000 };
+            favorites[row[0]] = { v: Boolean(row[1]), t: Number(row[2] || 0) * mul };
           });
         } else if (fRaw && typeof fRaw === "object") {
           Object.assign(favorites, fRaw);
@@ -1995,10 +2121,10 @@
             const raw = localStorage.getItem(s.storageKey);
             if (!raw) return;
             const st = JSON.parse(raw);
-            const packed = packSubjectCompact(st);
-            if (packed) {
-              subs[s.id] = packed;
-              totalRecords += Object.keys(packed.p || {}).length;
+            const res = packSubjectCompact(st);
+            if (res && res.packed) {
+              subs[s.id] = res.packed;
+              totalRecords += res.recordCount;
             }
           } catch (_) {}
         });
@@ -2009,25 +2135,62 @@
           return;
         }
 
-        const payload = { v: 2, t: Math.floor(Date.now() / 1000), subs };
+        const payload = { v: 3, t: Math.floor(Date.now() / 1000), subs };
         const { compressed, data } = await gzipTextToB64Url(JSON.stringify(payload));
-        const code = (compressed ? "KAING_ALL_V2:" : "KAING_ALL_V2P:") + data;
+        const core = (compressed ? "KAING_ALL_V3:" : "KAING_ALL_V3P:") + data;
+        const fullCode = core + "~" + crc16Hex(core);
+        const chunks = splitIntoWxChunks(fullCode);
 
         const impBox = document.getElementById("portalCodeImportBox");
         const expBox = document.getElementById("portalCodeExportBox");
         const metaEl = document.getElementById("portalCodeExportMeta");
+        const chunkBar = document.getElementById("portalExportChunkBar");
         const ta = document.getElementById("portalExportCodeText");
+        const copyAgainBtn = document.getElementById("btnCopyAllSyncCodeAgain");
         if (impBox) impBox.classList.add("hidden");
         if (expBox) expBox.classList.remove("hidden");
-        if (ta) ta.value = code;
+        if (ta) ta.value = chunks[0];
         if (metaEl) {
           metaEl.textContent =
-            (compressed ? "已高效压缩" : "兼容编码") +
-            " · 涵盖 " + subCount + " 科共 " + totalRecords + " 条进度 · 约 " + code.length + " 字（可直接发给微信文件传输助手）";
+            chunks.length > 1
+              ? "已极简压缩 · " + subCount + " 科共 " + totalRecords + " 条进度 · 总计 " + fullCode.length + " 字（已自动拆为 " + chunks.length + " 段防微信截断）"
+              : (compressed ? "已极简压缩" : "兼容编码") +
+                " · 涵盖 " + subCount + " 科共 " + totalRecords + " 条进度 · 仅 " + fullCode.length + " 字（微信单条直接发）";
         }
-        const ok = await copyTextReliable(code, ta);
+        if (chunkBar) {
+          if (chunks.length > 1) {
+            chunkBar.classList.remove("hidden");
+            chunkBar.innerHTML =
+              '<div>记录较多，为防微信静默截断已自动拆分为 <strong>' + chunks.length + ' 段</strong>（每段 ≤ ' + WX_SAFE_LIMIT + ' 字），请按顺序逐段复制发给微信「文件传输助手」：</div>' +
+              '<div class="portal-chunk-btns">' +
+              chunks.map((_, idx) => '<button type="button" class="btn btn-outline btn-sm portal-chunk-btn" data-pchunk="' + idx + '">📋 复制第 ' + (idx + 1) + '/' + chunks.length + ' 段</button>').join("") +
+              '</div>';
+            chunkBar.querySelectorAll("[data-pchunk]").forEach((b) => {
+              b.addEventListener("click", async () => {
+                const idx = Number(b.dataset.pchunk);
+                const part = chunks[idx];
+                if (!part) return;
+                if (ta) ta.value = part;
+                const ok = await copyTextReliable(part, ta);
+                b.classList.add("is-copied");
+                b.textContent = "✓ 已复制 " + (idx + 1) + "/" + chunks.length;
+                showToast(ok ? ("已复制第 " + (idx + 1) + "/" + chunks.length + " 段，发给微信后继续复制下一段") : ("请长按文本框拷贝第 " + (idx + 1) + "/" + chunks.length + " 段"));
+              });
+            });
+            if (copyAgainBtn) copyAgainBtn.textContent = "复制当前显示段";
+          } else {
+            chunkBar.classList.add("hidden");
+            chunkBar.innerHTML = "";
+            if (copyAgainBtn) copyAgainBtn.textContent = "再次复制口令";
+          }
+        }
+        const ok = await copyTextReliable(chunks[0], ta);
         if (ok) {
-          showToast("全科进度口令已复制！发给微信「文件传输助手」再到另一端粘贴即可");
+          showToast(
+            chunks.length > 1
+              ? ("已复制第 1/" + chunks.length + " 段！发给微信后再点上方按钮复制后续段")
+              : "全科进度口令已复制！发给微信「文件传输助手」再到另一端粘贴即可"
+          );
         } else {
           if (ta) { ta.focus(); ta.select(); }
           showToast("请长按上方已选中的口令文本，点击「拷贝」即可");
@@ -2038,41 +2201,94 @@
         const compact = String(rawText || "").replace(/\s+/g, "");
         if (!compact) throw new Error("请先粘贴另一台设备复制的进度口令");
 
-        const tokenMatch = compact.match(/(KAING_ALL_V2P?:[A-Za-z0-9_-]+|KAING_S2P?:[a-z0-9_-]+:[A-Za-z0-9_-]+|[A-Z]+_SYNC_V1:[A-Za-z0-9+/=_-]+)/);
-        const token = tokenMatch ? tokenMatch[1] : compact;
+        // 0. 支持多段分片（一次性全贴或分段续贴，负向前瞻精准切断相邻分片）
+        const chunkMatches = Array.from(compact.matchAll(/KAING_P:(\d+)\/(\d+):([0-9A-F]{4}):((?:(?!KAING_P:)[A-Za-z0-9:_-])+(?:~[0-9A-F]{4})?)/gi));
+        let workingText = compact;
+        const hintEl = document.getElementById("portalImportChunkHint");
+        if (chunkMatches.length > 0) {
+          chunkMatches.forEach((m) => {
+            const idx = Number(m[1]);
+            const total = Number(m[2]);
+            const tag = m[3].toUpperCase();
+            if (portalImportChunkBuf.tag !== tag || portalImportChunkBuf.total !== total) {
+              portalImportChunkBuf = { tag, total, parts: {} };
+            }
+            portalImportChunkBuf.parts[idx] = m[4];
+          });
+          const gotCount = Object.keys(portalImportChunkBuf.parts).length;
+          if (gotCount < portalImportChunkBuf.total) {
+            const missing = [];
+            for (let k = 1; k <= portalImportChunkBuf.total; k += 1) {
+              if (!portalImportChunkBuf.parts[k]) missing.push(k);
+            }
+            const ta = document.getElementById("portalImportCodeText");
+            if (ta) { ta.value = ""; ta.focus(); }
+            if (hintEl) {
+              hintEl.classList.remove("hidden");
+              hintEl.textContent = "✓ 已暂存 " + gotCount + "/" + portalImportChunkBuf.total + " 段！请继续粘贴第 " + missing.join("、") + " 段再点「立即智能合并恢复」";
+            }
+            showToast("已收到第 " + gotCount + "/" + portalImportChunkBuf.total + " 段，请继续粘贴第 " + missing[0] + " 段");
+            return;
+          }
+          let joined = "";
+          for (let k = 1; k <= portalImportChunkBuf.total; k += 1) {
+            joined += portalImportChunkBuf.parts[k] || "";
+          }
+          portalImportChunkBuf = { tag: "", total: 0, parts: {} };
+          if (hintEl) hintEl.classList.add("hidden");
+          workingText = joined;
+        }
+
+        const tokenMatch = workingText.match(/(KAING_ALL_V[23]P?:[A-Za-z0-9_-]+(?:~[0-9A-F]{4})?|KAING_S[23]P?:[a-z0-9_-]+:[A-Za-z0-9_-]+(?:~[0-9A-F]{4})?|[A-Z]+_SYNC_V1:[A-Za-z0-9+/=_-]+)/i);
+        const rawToken = tokenMatch ? tokenMatch[1] : workingText;
+        const token = unwrapIntegrity(rawToken);
 
         const subjectsMap = {};
-        if (token.startsWith("KAING_ALL_V2:") || token.startsWith("KAING_ALL_V2P:")) {
-          const compressed = token.startsWith("KAING_ALL_V2:");
-          const body = token.slice(compressed ? "KAING_ALL_V2:".length : "KAING_ALL_V2P:".length);
-          const parsed = JSON.parse(await gunzipB64UrlToText(body, compressed));
+        if (/^KAING_ALL_V[23]P?:/.test(token)) {
+          const compressed = !/^KAING_ALL_V[23]P:/.test(token);
+          const body = token.slice(token.indexOf(":") + 1);
+          let parsed;
+          try {
+            parsed = JSON.parse(await gunzipB64UrlToText(body, compressed));
+          } catch (err) {
+            throw new Error((err && err.message && /口令|浏览器/.test(err.message)) ? err.message : "进度口令不完整或被微信截断，请回到原设备重新完整复制");
+          }
           if (!parsed || !parsed.subs || typeof parsed.subs !== "object") {
             throw new Error("全科口令内容无效，请重新完整复制");
           }
           Object.entries(parsed.subs).forEach(([subId, subRaw]) => {
             subjectsMap[subId] = unpackSubjectDump(subRaw);
           });
-        } else if (token.startsWith("KAING_S2:") || token.startsWith("KAING_S2P:")) {
-          const compressed = token.startsWith("KAING_S2:");
-          const rest = token.slice(compressed ? "KAING_S2:".length : "KAING_S2P:".length);
+        } else if (/^KAING_S[23]P?:/.test(token)) {
+          const compressed = !/^KAING_S[23]P:/.test(token);
+          const rest = token.slice(token.indexOf(":") + 1);
           const colonIdx = rest.indexOf(":");
           if (colonIdx <= 0) throw new Error("单科口令不完整，请重新完整复制");
           const subId = rest.slice(0, colonIdx);
           const body = rest.slice(colonIdx + 1);
-          const parsed = JSON.parse(await gunzipB64UrlToText(body, compressed));
+          let parsed;
+          try {
+            parsed = JSON.parse(await gunzipB64UrlToText(body, compressed));
+          } catch (err) {
+            throw new Error((err && err.message && /口令|浏览器/.test(err.message)) ? err.message : "进度口令不完整或被微信截断，请回到原设备重新完整复制");
+          }
           subjectsMap[subId] = unpackSubjectDump(parsed);
         } else {
           const colonIdx = token.indexOf(":");
           const prefixKey = colonIdx > 0 ? token.slice(0, colonIdx) : "";
           const subId = LEGACY_PREFIX_MAP[prefixKey];
           if (!subId) {
-            throw new Error("未识别到有效的进度口令，请确认已完整复制（支持全科与全部 7 科单科口令）");
+            throw new Error("未识别到有效的进度口令，请确认已完整复制（支持新版压缩口令、分段口令与旧版同步码）");
           }
-          const bin = atob(token.slice(colonIdx + 1));
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
-          const parsed = JSON.parse(new TextDecoder().decode(bytes));
-          subjectsMap[subId] = unpackSubjectDump(parsed);
+          try {
+            const bin = atob(token.slice(colonIdx + 1));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+            const parsed = JSON.parse(new TextDecoder().decode(bytes));
+            subjectsMap[subId] = unpackSubjectDump(parsed);
+          } catch (_) {
+            throw new Error("旧版同步码不完整或已被微信截断，请刷新原设备页面生成新版压缩进度口令");
+          }
         }
 
         const { mergedSubjects, mergedRecords } = mergeSubjectsDumpMap(subjectsMap);
@@ -2245,6 +2461,9 @@
         document.getElementById("portalCodeExportBox").classList.add("hidden");
       });
       document.getElementById("btnShowPasteAllCode").addEventListener("click", () => {
+        portalImportChunkBuf = { tag: "", total: 0, parts: {} };
+        const hintEl = document.getElementById("portalImportChunkHint");
+        if (hintEl) hintEl.classList.add("hidden");
         document.getElementById("portalCodeExportBox").classList.add("hidden");
         document.getElementById("portalCodeImportBox").classList.remove("hidden");
         const ta = document.getElementById("portalImportCodeText");
