@@ -844,6 +844,64 @@
       color: inherit;
     }
     .owner-sync-item:hover { border-color: var(--border-strong); }
+    .wx-tip-banner {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid color-mix(in srgb, var(--amber) 34%, transparent);
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.54;
+    }
+    .wx-tip-banner strong { color: var(--amber); }
+    .code-transfer-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .code-transfer-meta {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 5px 9px;
+      border-radius: 7px;
+    }
+    .code-transfer-textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      word-break: break-all;
+      resize: vertical;
+      outline: none;
+    }
+    .code-transfer-textarea:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px var(--ink-soft);
+    }
+    .file-backup-details {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+    .file-backup-details summary {
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .file-backup-details[open] summary { margin-bottom: 8px; }
 
     .toast {
       position: fixed;
@@ -1014,7 +1072,7 @@
       <article class="pillar">
         <div class="pillar-kicker">03 · SEAMLESS ACCESS</div>
         <h4>手机沉浸刷题，全科同源互通</h4>
-        <p>纯静态免代理国内秒开，手机答题自动隐底栏并切后台断点续刷；一码同源通解全 7 科，本机随时一键导出全科纯进度备份。</p>
+        <p>纯静态免代理国内秒开，手机答题自动隐底栏并切后台断点续刷；7 科资料包自带手机↔电脑免口令自动云同步，全员支持微信进度口令 5 秒跨端搬家。</p>
       </article>
     </section>
 
@@ -1042,8 +1100,8 @@
 
         <div class="price-grid">
           <div class="price-tile is-free" id="buyModalFreeTile"><span class="price-tile-name">未考 2 科（预防医学 + 病理生理学）</span><strong class="price-tile-val">免费领取</strong><span class="price-tile-sub">联系站长领个人码（一人一码，免费使用至 12 月 30 日）</span></div>
-          <div class="price-tile"><span class="price-tile-name">单科完整版</span><strong class="price-tile-val">¥9.9 / 科</strong><span class="price-tile-sub">解锁所选科目全库题目、解析与复习功能（长期有效）</span></div>
-          <div class="price-tile is-featured"><span class="price-tile-name">本学期 7 科资料包</span><strong class="price-tile-val">¥29.9</strong><span class="price-tile-sub">现有 7 科全解 + 同科更新同步开放（长期有效）</span></div>
+          <div class="price-tile"><span class="price-tile-name">单科完整版</span><strong class="price-tile-val">¥9.9 / 科</strong><span class="price-tile-sub">解锁所选科目全库题目与解析（长期有效；支持微信口令跨端搬家，可按需增开自动云同步）</span></div>
+          <div class="price-tile is-featured"><span class="price-tile-name">本学期 7 科资料包</span><strong class="price-tile-val">¥29.9</strong><span class="price-tile-sub">现有 7 科全解 + 手机↔电脑免口令自动云同步 + 同科更新同步开放（长期有效）</span></div>
         </div>
 
         <div class="info-card">
@@ -1052,7 +1110,7 @@
             <li><strong>有效期与更新</strong>：单科版与本学期 7 科资料包在现有 7 科范围内长期有效，后续同科目题库更新同步开放；未考 2 科免费个人码有效期至 2026-12-30。</li>
             <li><strong>下学期新科优惠</strong>：下学期新增科目不包含在本资料包内；已开通本学期 7 科资料包的同学，后续新学期科目包享老用户优惠价，不按原价重复收费。</li>
             <li><strong>单科补差升级</strong>：已购单科后续升级本学期 7 科资料包，支持按已付金额全额抵扣补差。</li>
-            <li><strong>设备与进度恢复</strong>：个人激活码仅限本人常用设备（如手机 + 电脑）使用，请勿外借或共享；换手机或清缓存后，凭原激活码即可恢复授权；学习记录存于本机浏览器，可在「本机授权与备份」随时导出/合并备份。</li>
+            <li><strong>设备与进度恢复</strong>：个人激活码仅限本人常用设备（如手机 + 电脑）使用，请勿外借或共享；换手机或清缓存凭原激活码即可恢复。7 科资料包自带手机↔电脑自动云同步（输同一码自动互通），其他版本均支持一键复制进度口令（兼容微信）5 秒搬家。</li>
             <li><strong>退款规则</strong>：全 7 科已开放共 110 题免费试刷（预防医学与病理生理学还可免费领个人码体验），请务必体验顺手后再开通；付费激活码为一次性发放的数字资料权益，发出后不支持无理由退款（如因网站故障或激活码异常无法正常使用，无条件全额退款）。</li>
             <li><strong>防泄露溯源</strong>：授权页面带有防泄露溯源标识，仅限本人使用；公开转售、共享或大规模传播的激活码将被立即停用。</li>
           </ul>
@@ -1111,18 +1169,56 @@
         </div>
 
         <div class="info-card">
-          <h4>全 7 科学习进度本地备份（换机 / 清缓存防丢）</h4>
+          <h4>全 7 科进度跨端搬家（兼容微信 · 推荐）</h4>
+          <div class="wx-tip-banner hidden" id="portalWxBackupTip">
+            <strong>检测到微信内打开：</strong>微信不支持直接下载备份文件，且缓存与系统浏览器隔离。请点下方「一键复制全科进度口令」发给微信<strong>「文件传输助手」</strong>，再到手机默认浏览器或电脑浏览器点「粘贴口令恢复」即可 5 秒迁移；换端后重输原激活码即可恢复完整题库。
+          </div>
           <p style="margin:0; font-size:0.81rem; color:var(--text-secondary); line-height:1.55;">
-            一键打包或恢复全部 7 科的<strong>掌握度、薄弱标记、收藏、错因标签与复盘笔记</strong>（纯进度文件，不含题库内容）。导入时按最新答题时间智能合并，不会覆盖更新记录。
+            一键打包全部 7 科的<strong>掌握度、薄弱标记、收藏、隐藏记录、错因笔记与今日打卡</strong>（高效压缩为文本口令，不含题库与激活码）。导入时按最新答题时间智能合并，不会覆盖更新记录。
           </p>
           <div class="info-row"><span class="info-label">本机已记录进度</span><span class="info-val" id="centerProgSummary">0 题</span></div>
           <div class="btn-row" style="margin-top:4px;">
-            <button type="button" class="btn btn-primary btn-sm" id="btnExportAllProgress">导出全科进度备份 (.json)</button>
-            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-              导入并合并备份
-              <input type="file" id="inputImportAllProgress" accept=".json" hidden />
-            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="btnGenAllSyncCode">📋 复制全科进度口令</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnShowPasteAllCode">📥 粘贴口令恢复</button>
           </div>
+
+          <div class="code-transfer-box hidden" id="portalCodeExportBox">
+            <div class="code-transfer-meta" id="portalCodeExportMeta"></div>
+            <textarea class="code-transfer-textarea" id="portalExportCodeText" readonly></textarea>
+            <div class="btn-row end">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnCloseCodeExportBox">收起</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnCopyAllSyncCodeAgain">再次复制口令</button>
+            </div>
+          </div>
+
+          <div class="code-transfer-box hidden" id="portalCodeImportBox">
+            <div style="font-size:0.79rem; color:var(--text-secondary);">粘贴在微信或另一台设备复制的进度口令（同时支持总门户全科口令与各科单科口令）：</div>
+            <textarea class="code-transfer-textarea" id="portalImportCodeText" placeholder="在此长按粘贴 KAING_ALL_V2:... 或 KAING_S2:... 进度口令"></textarea>
+            <div class="btn-row end">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnCloseCodeImportBox">取消</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnConfirmImportAllCode">立即智能合并恢复</button>
+            </div>
+          </div>
+
+          <details class="file-backup-details" id="portalFileBackupDetails">
+            <summary>电脑 / 常规浏览器文件备份 (.json)</summary>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btnExportAllProgress">导出进度文件 (.json)</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                导入进度文件 (.json)
+                <input type="file" id="inputImportAllProgress" accept=".json" hidden />
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <!-- 买家已开通自动云同步时展示各科同步状态 -->
+        <div class="info-card hidden" id="buyerSyncMetaCard">
+          <div class="info-row">
+            <h4 style="margin:0">☁ 手机 ↔ 电脑自动云同步状态</h4>
+            <span class="info-val" id="buyerSyncTailBadge" style="font-size:0.78rem; color:var(--green)"></span>
+          </div>
+          <div class="owner-sync-list" id="buyerSyncList"></div>
         </div>
 
         <!-- 仅当本机已启用站长同步留痕时低调浮现，普通买家永远不可见 -->
@@ -1146,11 +1242,23 @@
   <script>
     (() => {
       "use strict";
-      const DATA = {"generatedAt":"2026-12-29","totals":{"subjects":7,"items":3779,"choices":3611,"flashcards":168,"contrastCards":62,"demoItems":110,"demoContrast":9},"contactTip":"如需领取「预防医学 + 病理生理学」免费个人码，或开通单科版（¥9.9）/ 本学期 7 科资料包（¥29.9），请联系 VX:k15779829635——Kaing-STUDIO。","wechatId":"k15779829635","pricing":{"freeTierTitle":"未考 2 科（预防医学 + 病理生理学）","freeTierPrice":"免费领取","freeTierNote":"联系站长领个人码（一人一码，免费使用至 12 月 30 日）","freeTierUntil":"2026-12-30","freeTierSubjects":["preventive","pathophys"],"singleTitle":"单科完整版","singlePrice":"¥9.9 / 科","singleNote":"解锁所选科目全库题目、解析与复习功能（长期有效）","bundleTitle":"本学期 7 科资料包","bundlePrice":"¥29.9","bundleNote":"现有 7 科全解 + 同科更新同步开放（长期有效）","validity":"单科版与本学期 7 科资料包在现有 7 科范围内长期有效，后续同科目题库更新同步开放；未考 2 科免费个人码有效期至 2026-12-30","futurePolicy":"下学期新增科目不包含在本资料包内；已开通本学期 7 科资料包的同学，后续新学期科目包享老用户优惠价，不按原价重复收费","upgradePolicy":"已购单科后续升级本学期 7 科资料包，支持按已付金额全额抵扣补差","devicePolicy":"个人激活码仅限本人常用设备（如手机 + 电脑）使用，请勿外借或共享；换手机或清缓存后，凭原激活码即可恢复授权","refundPolicy":"全 7 科已开放共 110 题免费试刷（预防医学与病理生理学还可免费领个人码体验），请务必体验顺手后再开通；付费激活码为一次性发放的数字资料权益，发出后不支持无理由退款（如因网站故障或激活码异常无法正常使用，无条件全额退款）","antiLeakPolicy":"授权页面带有防泄露溯源标识，仅限本人使用；公开转售、共享或大规模传播的激活码将被立即停用"},"changelog":[{"date":"2026-12-29","version":"v2.8","items":["全 7 科答题页顶栏新增「隐藏」轻量按钮：刷题、背题、模拟考或回顾过程中遇到无需再刷的题，点一下即可直接隐藏并无缝跳过（不计对错、不污染掌握度与今日统计，附 5 秒撤销防手滑）","全 7 科错题本全面升级隐藏题管理：顶部状态快筛条动态亮出「已隐藏 N」直达胶囊（无需再滑到页面最底端），点开按最新隐藏倒序展示完整题卡与解析，支持单题「↺ 放回题库」释放与顶部一键「全部放回题库」（均带 5 秒撤销）"]},{"date":"2026-12-28","version":"v2.7","items":["病理生理学新增「雨课堂题库」独立范围（12 章共 203 题，与人卫第 3/2 版去重后净增 158 题，全库升级至 864 题），版本筛选升级为「全部合并去重 / 仅第 3 版 / 仅第 2 版 / 仅雨课堂」四态联动（重合题共享进度），手机端采用 2×2 清晰排布","完成全部 203 道雨课堂原题逐题医学审校，核正 9 道原卷错误答案（水电多选、酸碱、缺氧×3、发热、休克、心衰、呼衰），并逐一加挂琥珀色「⚠ 雨课堂原卷答案勘误」防坑说明条，同时配齐 158 道独有新题的发病机制解析、易混对比与速记口诀"]},{"date":"2026-12-27","version":"v2.6","items":["全 7 科错题本手机端全面瘦身与减噪：顶部工具栏精简为「搜索 + 掌握度高频直达条（实时计数）+ 折叠筛选/数据管理抽屉」（首屏直接看见错题），题卡降噪为单行轻眉标 + 题干视觉中心（点题干即展解析）+ 清晰竖排选项清单，知识点标签与原卷出处下沉解析底","全 7 科交卷报告重构升级（专治多题难翻找）：新增顶部「本轮题号速览矩阵」（绿对/红错，点题号秒看完整原题与解析）、吸顶「错题 / 全部 / 答对」分段筛选条（有错题默认只看错题）+ 一键展开/收起解析、专题诊断按弱项排序自动折叠，以及长列表轻巧「↑ 顶部」浮钮","全面修复手机端全站巡检细节：修复自测配置页底栏按钮挤压变形、预防/卫法快捷刷卷改为横滑胶囊带、修复药理/病生速记卡工具栏竖折错位、修复 6 科速记口诀与标签 DOM 嵌套错位、非总览页试刷提示自动折叠为单行轻条，同步精修总门户手机端搜索框与卡片排版"]},{"date":"2026-12-27","version":"v2.5","items":["病理生理学升级至纯净人卫官方双版 13 章 706 题（第 3 版全章 + 第 2 版独有 A/B 型去重精校），专属上线「两版合并 / 仅第 3 版 / 仅第 2 版」三态切换、「仅刷 A2/A3/A4/B · 仅刷 A1 · 仅刷 B 型题 · 仅刷 A2/A3/A4」四类题型专攻、A3/A4 共用病例分层卡片及两版原书答案差异提示","全 7 科统一上线「逐题卡片式背题模式」（章节列表与配置页双入口），直接亮正解、解析、易混对比与口诀且不污染掌握度统计，支持断点续背","全 7 科上线手机答题沉浸隐底栏、顶栏极简轻眉标瘦身、全模式「▦ 答题卡」弹窗跳题、今日已刷战绩与交卷本次用时、交卷原地逐题回顾及 A~E 快捷键","总门户升级至 v2.5：同源实时汇总全 7 科今日刷题战绩、优先识别未完成断点续刷，全科纯进度备份同步纳入今日打卡记录"]},{"date":"2026-12-26","version":"v2.4","items":["总门户与全七科总览全面标注各科权威题库来源（人卫习题集版次 / 课程雨课堂测试卷），并同步病理生理学纯净人卫官方版（12 章 477 题）","上线明码标价与透明服务规则：预防医学 + 病理生理学免费领取个人码（至 12.30）、单科 ¥9.9、本学期 7 科资料包 ¥29.9，新增指定双科组合码一码通解支持","修复选项乱序后解析字母错位与交卷报告字母不一致问题，乱序选项提交后右侧显示原卷序号对照标","彻底修复手机与桌面切题后选项残留描边问题，并优化易混对比卡手机端下拉展示与上下卡片排版（A4 打印仍保三列表格）","总门户新增「本机授权与全科纯进度备份中心」，支持一键导出/导入全 7 科纯学习进度备份（不含题库明文）"]},{"date":"2026-12-25","version":"v2.1","items":["全七科上线题干否定词自动高亮防呆、单选「即点即判」极速刷题、考场排除法划线与连对节奏徽章","总门户上线公开章节快速定位框，全七科导航菜单接入总门户双向回链"]},{"date":"2026-12-23","version":"v2.0","items":["题库矩阵扩充至全部 7 科（3,315 道精校选择题 + 168 张速记卡 + 62 组易混对比卡），新增《预防医学》与《卫生法规》原卷瑕疵防盲从标注","升级 gzip 压缩密文 + 本地 IndexedDB 二次打开秒开缓存与多线路自动切换"]}],"subjects":[{"id":"pharma","name":"药理学错题集","shortName":"药理学","codePrefix":"PH","color":"#1d6f6a","darkColor":"#5bc2ba","storageKey":"pharma_mistake_bank_v1","tagline":"39 章考纲全覆盖，含选择题与核心药物机制速记卡","sourceDesc":"人卫《药理学学习指导与习题集（第5版）》考纲 39 章 + 核心药物速记卡","repoSlug":"pharma-quiz","onlinePath":"/pharma-quiz/","localPath":"../药理学错题集/index.html","category":"basic","highlights":["39 章全考纲","168 速记卡","逐题背题"],"totalItems":1248,"choiceCount":1080,"flashcardCount":168,"contrastCount":0,"cautionCount":0,"chapterCount":39,"chapters":["第一章 药理学总论——绪言","第二章 药物代谢动力学","第三章 药物效应动力学","第四章 影响药物效应的因素","第五章 传出神经系统药理概论","第六章 胆碱受体激动药","第七章 抗胆碱酯酶和胆碱酯酶复活药","第八章 M胆碱受体阻断药","第九章 N胆碱受体阻断药","第十章 肾上腺素受体激动药","第十一章 肾上腺素受体阻断药","第十五章 镇静催眠药和促觉醒药","第十六章 抗癫痫药和抗惊厥药","第十七章 治疗中枢神经系统退行性疾病药","第十八章 抗精神失常药","第十九章 中枢镇痛药","第二十章 解热镇痛抗炎药和抗痛风药","第二十一章 离子通道概论及钙通道阻滞药","第二十二章 抗心律失常药","第二十三章 作用于肾素-血管紧张素系统的药物","第二十四章 利尿药","第二十五章 抗高血压药","第二十六章 治疗心力衰竭的药物","第二十七章 抗心绞痛药","第二十九章 作用于血液及造血系统的药物","第三十章 影响自体活性物质的药物","第三十一章 作用于呼吸系统的药物","第三十二章 作用于消化系统的药物","第三十三章 子宫平滑肌兴奋药和抑制药","第三十五章 肾上腺皮质激素类药物","第三十六章 甲状腺激素及抗甲状腺药","第三十七章 治疗糖尿病的药物","第四十章 β-内酰胺类抗生素","第四十一章 大环内酯类、林可霉素类及多肽类抗生素","第四十二章 氨基糖苷类抗生素","第四十三章 四环素类及氯霉素类","第四十四章 人工合成抗菌药","第四十七章 抗结核药和抗麻风药","第四十九章 抗恶性肿瘤药"],"demoChoices":15,"demoFlashcards":5,"demoContrast":0,"updatedAt":"2026-12-14","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#1d6f6a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Rx</text>\n</svg>"},{"id":"pathophys","name":"病理生理学错题集","shortName":"病理生理学","codePrefix":"PP","color":"#8c3b4a","darkColor":"#e38b9b","storageKey":"pathophys_mistake_bank_v1","tagline":"人卫第 3/2 版 + 雨课堂 + 人卫测试 13 章 1,067 题精析，支持任意版本多选组合与 A1/A2/A3·A4/B 专攻","sourceDesc":"人卫《病理生理学学习指导与习题集》第 3/2 版 + 课程雨课堂 203 题 + 人卫阶段测试 1-5 次考纲 235 题（13 章四源去重精校，支持任意多选组合）","repoSlug":"pathophys-quiz","onlinePath":"/pathophys-quiz/","localPath":"../病理生理学错题集/index.html","category":"basic","highlights":["人卫双版+雨课堂","A1/A2/A3·A4/B 专攻","逐题背题"],"totalItems":1067,"choiceCount":1067,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":13,"chapters":["第一章 绪论","第二章 疾病概论","第六章 应激","第七章 水、电解质代谢紊乱","第八章 酸碱平衡紊乱","第十章 缺氧","第十一章 发热","第十二章 缺血-再灌注损伤","第十三章 休克","第十四章 凝血与抗凝血平衡紊乱","第十五章 心功能不全","第十六章 肺功能不全","第十八章 肾功能不全"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-29","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#8c3b4a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Pp</text>\n</svg>"},{"id":"genetics","name":"医学遗传学错题集","shortName":"医学遗传学","codePrefix":"MG","color":"#4c4694","darkColor":"#9c96e8","storageKey":"genetics_mistake_bank_v1","tagline":"13 章考纲 + 人卫补充去重精校，含系谱图与遗传计算","sourceDesc":"人卫《医学遗传学学习指导与习题集（第5版）》考纲 13 章 + 人卫补充题库（去重精校）","repoSlug":"genetics-quiz","onlinePath":"/genetics-quiz/","localPath":"../医学遗传学错题集/index.html","category":"basic","highlights":["含高清系谱图","人卫补充去重","逐题背题"],"totalItems":582,"choiceCount":582,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":13,"chapters":["绪论","第一章 基因突变与遗传多态性","第三章 单基因遗传","第四章 多基因遗传","第五章 群体遗传","第七章 人类染色体","第八章 染色体畸变","第九章 单基因病","第十二章 染色体病","第十四章 出生缺陷","第十七章 遗传病的诊断","第十八章 遗传病的治疗","第十九章 遗传咨询"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-18","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c4694\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M168 112 C168 184, 344 184, 344 256 C344 328, 168 328, 168 400\" stroke-width=\"24\"/>\n    <path d=\"M344 112 C344 184, 168 184, 168 256 C168 328, 344 328, 344 400\" stroke-width=\"24\" stroke-opacity=\"0.72\"/>\n    <line x1=\"186\" y1=\"146\" x2=\"326\" y2=\"146\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n    <line x1=\"214\" y1=\"194\" x2=\"298\" y2=\"194\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"214\" y1=\"318\" x2=\"298\" y2=\"318\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"186\" y1=\"366\" x2=\"326\" y2=\"366\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n  </g>\n</svg>"},{"id":"anatomy","name":"断层解剖学错题集","shortName":"断层解剖学","codePrefix":"SA","color":"#9b4a2c","darkColor":"#e59676","storageKey":"sectional_anatomy_mistake_bank_v1","tagline":"八次课后测试全录，含 29 道临床影像病例定位专攻","sourceDesc":"课程八次课后测试选择题汇总（256 题含 29 道临床影像定位题）","repoSlug":"anatomy-quiz","onlinePath":"/anatomy-quiz/","localPath":"../断层解剖学错题集/index.html","category":"basic","highlights":["八次测试全覆","29 临床影像定位","逐题背题"],"totalItems":256,"choiceCount":256,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":8,"chapters":["第一次 · 断层解剖概述与颅脑体表定位","第二次 · 端脑沟回、基底核、侧脑室与脑池","第三次 · 颌面部","第四次 · 脑血管、鞍区与喉","第五次 · 颈部与胸部标志平面","第六次 · 肺与纵隔","第七次 · 肝与腹部标志平面","第八次 · 胰、肾与腹膜后间隙"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-16","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#9b4a2c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <ellipse cx=\"256\" cy=\"262\" rx=\"150\" ry=\"118\" stroke-width=\"22\"/>\n    <ellipse cx=\"256\" cy=\"262\" rx=\"88\" ry=\"66\" stroke-width=\"14\" stroke-opacity=\"0.7\"/>\n    <circle cx=\"256\" cy=\"262\" r=\"20\" fill=\"#ffffff\" stroke=\"none\"/>\n    <line x1=\"72\" y1=\"128\" x2=\"440\" y2=\"128\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n    <line x1=\"72\" y1=\"400\" x2=\"440\" y2=\"400\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n  </g>\n</svg>"},{"id":"xigai","name":"习概错题集","shortName":"习概","codePrefix":"XG","color":"#a8322d","darkColor":"#e87f7a","storageKey":"xigai_mistake_bank_v1","tagline":"15 专题单选 + 多选全解，配 22 组易混提法横向对比卡","sourceDesc":"雨课堂复习题库（32 页原卷单选 + 多选去重精校）+ 22 组易混提法对比卡","repoSlug":"xigai-quiz","onlinePath":"/xigai-quiz/","localPath":"../习概错题集/index.html","category":"public","highlights":["单选 + 多选","22 组提法对比卡","逐题背题"],"totalItems":204,"choiceCount":204,"flashcardCount":0,"contrastCount":22,"cautionCount":0,"chapterCount":15,"chapters":["导论与新时代历史方位","第二章 坚持和加强党的全面领导","第三章 坚持以人民为中心","第四章 中国式现代化与中华民族伟大复兴","第五章 全面深化改革开放","第六章 推动高质量发展与经济建设","第七章 社会主义现代化建设的教育、科技、人才战略","第八章 发展全过程人民民主","第九章 全面依法治国与法治中国建设","第十章 建设社会主义文化强国","第十一章 保障和改善民生与社会建设","第十二章 建设社会主义生态文明","第十三至十五章 国家安全、强军与“一国两制”","第十六章 中国特色大国外交和推动构建人类命运共同体","第十七章 全面从严治党与党的自我革命"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-19","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#a8322d\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 极简展开书卷 -->\n    <path d=\"M120 344 C156 320, 214 322, 256 348 C298 322, 356 320, 392 344 L392 192 C356 170, 298 172, 256 196 C214 172, 156 170, 120 192 Z\" stroke-width=\"20\"/>\n    <line x1=\"256\" y1=\"196\" x2=\"256\" y2=\"348\" stroke-width=\"16\" stroke-opacity=\"0.82\"/>\n    <line x1=\"158\" y1=\"234\" x2=\"220\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"158\" y1=\"274\" x2=\"216\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"292\" y1=\"234\" x2=\"354\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"296\" y1=\"274\" x2=\"354\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <!-- 顶部启明星徽 -->\n    <path d=\"M256 102 L267 132 L299 132 L273 150 L283 180 L256 162 L229 180 L239 150 L213 132 L245 132 Z\" fill=\"#ffffff\" stroke=\"none\"/>\n  </g>\n</svg>"},{"id":"preventive","name":"预防医学错题集","shortName":"预防医学","codePrefix":"PM","color":"#2f6b3c","darkColor":"#74c48a","storageKey":"preventive_mistake_bank_v1","tagline":"六次测试 + 考前补充 7 大专题，配 22 组公式与职业中毒卡","sourceDesc":"雨课堂六次阶段测试原卷（去重）+ 考前补充题库 + 雨课堂增补真题精选 + 22 组公式概念对比卡","repoSlug":"preventive-quiz","onlinePath":"/preventive-quiz/","localPath":"../预防医学错题集/index.html","category":"public","highlights":["六测 + 补充真题","22 组公式概念卡","逐题背题"],"totalItems":322,"choiceCount":322,"flashcardCount":0,"contrastCount":22,"cautionCount":9,"chapterCount":7,"chapters":["一、预防医学绪论、健康促进与临床预防服务","二、流行病学原理、研究方法与疾病监测","三、环境卫生学与环境污染","四、生物地球化学性疾病（地方病）","五、合理营养、身体活动与食品安全","六、职业卫生与职业病","七、儿少卫生、卫生服务与突发公卫事件"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-26","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2f6b3c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 公共卫生守护盾牌 -->\n    <path d=\"M256 96 L380 144 L380 250 C380 334, 326 390, 256 420 C186 390, 132 334, 132 250 L132 144 Z\" stroke-width=\"22\"/>\n    <!-- 医学守护十字 -->\n    <line x1=\"256\" y1=\"184\" x2=\"256\" y2=\"322\" stroke-width=\"24\"/>\n    <line x1=\"188\" y1=\"253\" x2=\"324\" y2=\"253\" stroke-width=\"24\"/>\n    <!-- 顶部生态嫩芽点缀 -->\n    <circle cx=\"256\" cy=\"140\" r=\"10\" fill=\"#ffffff\" stroke=\"none\" opacity=\"0.88\"/>\n  </g>\n</svg>"},{"id":"healthlaw","name":"卫生法规错题集","shortName":"卫生法规","codePrefix":"HL","color":"#2c5f63","darkColor":"#6ebcc2","storageKey":"healthlaw_mistake_bank_v1","tagline":"医疗损害与药品管理法精校，配 18 组法条对比卡与防盲从提示","sourceDesc":"雨课堂第五、六章阶段测试原卷（医疗损害法律制度 / 药品管理法）+ 18 组法条对比卡","repoSlug":"healthlaw-quiz","onlinePath":"/healthlaw-quiz/","localPath":"../卫生法规错题集/index.html","category":"public","highlights":["法条防盲从标注","18 组法条对比卡","逐题背题"],"totalItems":100,"choiceCount":100,"flashcardCount":0,"contrastCount":18,"cautionCount":8,"chapterCount":2,"chapters":["五、医疗损害法律制度","六、药品管理法及其实施条例"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-23","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2c5f63\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 法典天平立柱与底座 -->\n    <line x1=\"256\" y1=\"108\" x2=\"256\" y2=\"394\" stroke-width=\"20\"/>\n    <line x1=\"178\" y1=\"394\" x2=\"334\" y2=\"394\" stroke-width=\"22\"/>\n    <!-- 天平横梁 -->\n    <line x1=\"128\" y1=\"176\" x2=\"384\" y2=\"176\" stroke-width=\"20\"/>\n    <!-- 顶部医法圆环 -->\n    <circle cx=\"256\" cy=\"128\" r=\"20\" stroke-width=\"16\"/>\n    <!-- 左秤盘 -->\n    <path d=\"M128 176 L92 268 L164 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M84 268 C94 300, 162 300, 172 268\" stroke-width=\"16\"/>\n    <!-- 右秤盘 -->\n    <path d=\"M384 176 L348 268 L420 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M340 268 C350 300, 418 300, 428 268\" stroke-width=\"16\"/>\n    <!-- 中央医学十字点缀 -->\n    <line x1=\"256\" y1=\"252\" x2=\"256\" y2=\"312\" stroke-width=\"18\"/>\n    <line x1=\"226\" y1=\"282\" x2=\"286\" y2=\"282\" stroke-width=\"18\"/>\n  </g>\n</svg>"}]};
+      const DATA = {"generatedAt":"2026-12-29","totals":{"subjects":7,"items":3779,"choices":3611,"flashcards":168,"contrastCards":62,"demoItems":110,"demoContrast":9},"contactTip":"如需领取「预防医学 + 病理生理学」免费个人码，或开通单科版（¥9.9）/ 本学期 7 科资料包（¥29.9），请联系 VX:k15779829635——Kaing-STUDIO。","wechatId":"k15779829635","pricing":{"freeTierTitle":"未考 2 科（预防医学 + 病理生理学）","freeTierPrice":"免费领取","freeTierNote":"联系站长领个人码（一人一码，免费使用至 12 月 30 日）","freeTierUntil":"2026-12-30","freeTierSubjects":["preventive","pathophys"],"singleTitle":"单科完整版","singlePrice":"¥9.9 / 科","singleNote":"解锁所选科目全库题目与解析（长期有效；支持微信口令跨端搬家，可按需增开自动云同步）","bundleTitle":"本学期 7 科资料包","bundlePrice":"¥29.9","bundleNote":"现有 7 科全解 + 手机↔电脑免口令自动云同步 + 同科更新同步开放（长期有效）","validity":"单科版与本学期 7 科资料包在现有 7 科范围内长期有效，后续同科目题库更新同步开放；未考 2 科免费个人码有效期至 2026-12-30","futurePolicy":"下学期新增科目不包含在本资料包内；已开通本学期 7 科资料包的同学，后续新学期科目包享老用户优惠价，不按原价重复收费","upgradePolicy":"已购单科后续升级本学期 7 科资料包，支持按已付金额全额抵扣补差","devicePolicy":"个人激活码仅限本人常用设备（如手机 + 电脑）使用，请勿外借或共享；换手机或清缓存凭原激活码即可恢复。7 科资料包自带手机↔电脑自动云同步（输同一码自动互通），其他版本均支持一键复制进度口令（兼容微信）5 秒搬家","refundPolicy":"全 7 科已开放共 110 题免费试刷（预防医学与病理生理学还可免费领个人码体验），请务必体验顺手后再开通；付费激活码为一次性发放的数字资料权益，发出后不支持无理由退款（如因网站故障或激活码异常无法正常使用，无条件全额退款）","antiLeakPolicy":"授权页面带有防泄露溯源标识，仅限本人使用；公开转售、共享或大规模传播的激活码将被立即停用"},"changelog":[{"date":"2026-12-29","version":"v2.9","items":["全站上线「微信专用压缩进度口令」搬家功能（总门户 + 全 7 科通用）：解决微信内置浏览器无法下载 .json 备份文件的限制，几百道做题进度自动压缩为一小段口令，发给微信文件传输助手即可在手机默认浏览器或电脑端 5 秒无损合并恢复","本学期 7 科资料包（及指定增开云同步的个人码）正式上线「免口令自动云同步」：手机与电脑只需输入同一个激活码即可自动双向同步刷题进度、收藏、错因笔记与隐藏记录，支持顶栏一键手动立即同步"]},{"date":"2026-12-29","version":"v2.8","items":["全 7 科答题页顶栏新增「隐藏」轻量按钮：刷题、背题、模拟考或回顾过程中遇到无需再刷的题，点一下即可直接隐藏并无缝跳过（不计对错、不污染掌握度与今日统计，附 5 秒撤销防手滑）","全 7 科错题本全面升级隐藏题管理：顶部状态快筛条动态亮出「已隐藏 N」直达胶囊（无需再滑到页面最底端），点开按最新隐藏倒序展示完整题卡与解析，支持单题「↺ 放回题库」释放与顶部一键「全部放回题库」（均带 5 秒撤销）"]},{"date":"2026-12-28","version":"v2.7","items":["病理生理学新增「雨课堂题库」独立范围（12 章共 203 题，与人卫第 3/2 版去重后净增 158 题，全库升级至 864 题），版本筛选升级为「全部合并去重 / 仅第 3 版 / 仅第 2 版 / 仅雨课堂」四态联动（重合题共享进度），手机端采用 2×2 清晰排布","完成全部 203 道雨课堂原题逐题医学审校，核正 9 道原卷错误答案（水电多选、酸碱、缺氧×3、发热、休克、心衰、呼衰），并逐一加挂琥珀色「⚠ 雨课堂原卷答案勘误」防坑说明条，同时配齐 158 道独有新题的发病机制解析、易混对比与速记口诀"]},{"date":"2026-12-27","version":"v2.6","items":["全 7 科错题本手机端全面瘦身与减噪：顶部工具栏精简为「搜索 + 掌握度高频直达条（实时计数）+ 折叠筛选/数据管理抽屉」（首屏直接看见错题），题卡降噪为单行轻眉标 + 题干视觉中心（点题干即展解析）+ 清晰竖排选项清单，知识点标签与原卷出处下沉解析底","全 7 科交卷报告重构升级（专治多题难翻找）：新增顶部「本轮题号速览矩阵」（绿对/红错，点题号秒看完整原题与解析）、吸顶「错题 / 全部 / 答对」分段筛选条（有错题默认只看错题）+ 一键展开/收起解析、专题诊断按弱项排序自动折叠，以及长列表轻巧「↑ 顶部」浮钮","全面修复手机端全站巡检细节：修复自测配置页底栏按钮挤压变形、预防/卫法快捷刷卷改为横滑胶囊带、修复药理/病生速记卡工具栏竖折错位、修复 6 科速记口诀与标签 DOM 嵌套错位、非总览页试刷提示自动折叠为单行轻条，同步精修总门户手机端搜索框与卡片排版"]},{"date":"2026-12-27","version":"v2.5","items":["病理生理学升级至纯净人卫官方双版 13 章 706 题（第 3 版全章 + 第 2 版独有 A/B 型去重精校），专属上线「两版合并 / 仅第 3 版 / 仅第 2 版」三态切换、「仅刷 A2/A3/A4/B · 仅刷 A1 · 仅刷 B 型题 · 仅刷 A2/A3/A4」四类题型专攻、A3/A4 共用病例分层卡片及两版原书答案差异提示","全 7 科统一上线「逐题卡片式背题模式」（章节列表与配置页双入口），直接亮正解、解析、易混对比与口诀且不污染掌握度统计，支持断点续背","全 7 科上线手机答题沉浸隐底栏、顶栏极简轻眉标瘦身、全模式「▦ 答题卡」弹窗跳题、今日已刷战绩与交卷本次用时、交卷原地逐题回顾及 A~E 快捷键","总门户升级至 v2.5：同源实时汇总全 7 科今日刷题战绩、优先识别未完成断点续刷，全科纯进度备份同步纳入今日打卡记录"]},{"date":"2026-12-26","version":"v2.4","items":["总门户与全七科总览全面标注各科权威题库来源（人卫习题集版次 / 课程雨课堂测试卷），并同步病理生理学纯净人卫官方版（12 章 477 题）","上线明码标价与透明服务规则：预防医学 + 病理生理学免费领取个人码（至 12.30）、单科 ¥9.9、本学期 7 科资料包 ¥29.9，新增指定双科组合码一码通解支持","修复选项乱序后解析字母错位与交卷报告字母不一致问题，乱序选项提交后右侧显示原卷序号对照标","彻底修复手机与桌面切题后选项残留描边问题，并优化易混对比卡手机端下拉展示与上下卡片排版（A4 打印仍保三列表格）","总门户新增「本机授权与全科纯进度备份中心」，支持一键导出/导入全 7 科纯学习进度备份（不含题库明文）"]},{"date":"2026-12-25","version":"v2.1","items":["全七科上线题干否定词自动高亮防呆、单选「即点即判」极速刷题、考场排除法划线与连对节奏徽章","总门户上线公开章节快速定位框，全七科导航菜单接入总门户双向回链"]},{"date":"2026-12-23","version":"v2.0","items":["题库矩阵扩充至全部 7 科（3,315 道精校选择题 + 168 张速记卡 + 62 组易混对比卡），新增《预防医学》与《卫生法规》原卷瑕疵防盲从标注","升级 gzip 压缩密文 + 本地 IndexedDB 二次打开秒开缓存与多线路自动切换"]}],"subjects":[{"id":"pharma","name":"药理学错题集","shortName":"药理学","codePrefix":"PH","color":"#1d6f6a","darkColor":"#5bc2ba","storageKey":"pharma_mistake_bank_v1","tagline":"39 章考纲全覆盖，含选择题与核心药物机制速记卡","sourceDesc":"人卫《药理学学习指导与习题集（第5版）》考纲 39 章 + 核心药物速记卡","repoSlug":"pharma-quiz","onlinePath":"/pharma-quiz/","localPath":"../药理学错题集/index.html","category":"basic","highlights":["39 章全考纲","168 速记卡","逐题背题"],"totalItems":1248,"choiceCount":1080,"flashcardCount":168,"contrastCount":0,"cautionCount":0,"chapterCount":39,"chapters":["第一章 药理学总论——绪言","第二章 药物代谢动力学","第三章 药物效应动力学","第四章 影响药物效应的因素","第五章 传出神经系统药理概论","第六章 胆碱受体激动药","第七章 抗胆碱酯酶和胆碱酯酶复活药","第八章 M胆碱受体阻断药","第九章 N胆碱受体阻断药","第十章 肾上腺素受体激动药","第十一章 肾上腺素受体阻断药","第十五章 镇静催眠药和促觉醒药","第十六章 抗癫痫药和抗惊厥药","第十七章 治疗中枢神经系统退行性疾病药","第十八章 抗精神失常药","第十九章 中枢镇痛药","第二十章 解热镇痛抗炎药和抗痛风药","第二十一章 离子通道概论及钙通道阻滞药","第二十二章 抗心律失常药","第二十三章 作用于肾素-血管紧张素系统的药物","第二十四章 利尿药","第二十五章 抗高血压药","第二十六章 治疗心力衰竭的药物","第二十七章 抗心绞痛药","第二十九章 作用于血液及造血系统的药物","第三十章 影响自体活性物质的药物","第三十一章 作用于呼吸系统的药物","第三十二章 作用于消化系统的药物","第三十三章 子宫平滑肌兴奋药和抑制药","第三十五章 肾上腺皮质激素类药物","第三十六章 甲状腺激素及抗甲状腺药","第三十七章 治疗糖尿病的药物","第四十章 β-内酰胺类抗生素","第四十一章 大环内酯类、林可霉素类及多肽类抗生素","第四十二章 氨基糖苷类抗生素","第四十三章 四环素类及氯霉素类","第四十四章 人工合成抗菌药","第四十七章 抗结核药和抗麻风药","第四十九章 抗恶性肿瘤药"],"demoChoices":15,"demoFlashcards":5,"demoContrast":0,"updatedAt":"2026-12-14","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#1d6f6a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Rx</text>\n</svg>"},{"id":"pathophys","name":"病理生理学错题集","shortName":"病理生理学","codePrefix":"PP","color":"#8c3b4a","darkColor":"#e38b9b","storageKey":"pathophys_mistake_bank_v1","tagline":"人卫第 3/2 版 + 雨课堂 + 人卫测试 13 章 1,067 题精析，支持任意版本多选组合与 A1/A2/A3·A4/B 专攻","sourceDesc":"人卫《病理生理学学习指导与习题集》第 3/2 版 + 课程雨课堂 203 题 + 人卫阶段测试 1-5 次考纲 235 题（13 章四源去重精校，支持任意多选组合）","repoSlug":"pathophys-quiz","onlinePath":"/pathophys-quiz/","localPath":"../病理生理学错题集/index.html","category":"basic","highlights":["人卫双版+雨课堂","A1/A2/A3·A4/B 专攻","逐题背题"],"totalItems":1067,"choiceCount":1067,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":13,"chapters":["第一章 绪论","第二章 疾病概论","第六章 应激","第七章 水、电解质代谢紊乱","第八章 酸碱平衡紊乱","第十章 缺氧","第十一章 发热","第十二章 缺血-再灌注损伤","第十三章 休克","第十四章 凝血与抗凝血平衡紊乱","第十五章 心功能不全","第十六章 肺功能不全","第十八章 肾功能不全"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-29","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#8c3b4a\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <text x=\"256\" y=\"318\" text-anchor=\"middle\" font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"700\" font-size=\"228\" fill=\"#ffffff\" letter-spacing=\"-6\">Pp</text>\n</svg>"},{"id":"genetics","name":"医学遗传学错题集","shortName":"医学遗传学","codePrefix":"MG","color":"#4c4694","darkColor":"#9c96e8","storageKey":"genetics_mistake_bank_v1","tagline":"13 章考纲 + 人卫补充去重精校，含系谱图与遗传计算","sourceDesc":"人卫《医学遗传学学习指导与习题集（第5版）》考纲 13 章 + 人卫补充题库（去重精校）","repoSlug":"genetics-quiz","onlinePath":"/genetics-quiz/","localPath":"../医学遗传学错题集/index.html","category":"basic","highlights":["含高清系谱图","人卫补充去重","逐题背题"],"totalItems":582,"choiceCount":582,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":13,"chapters":["绪论","第一章 基因突变与遗传多态性","第三章 单基因遗传","第四章 多基因遗传","第五章 群体遗传","第七章 人类染色体","第八章 染色体畸变","第九章 单基因病","第十二章 染色体病","第十四章 出生缺陷","第十七章 遗传病的诊断","第十八章 遗传病的治疗","第十九章 遗传咨询"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-18","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#4c4694\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M168 112 C168 184, 344 184, 344 256 C344 328, 168 328, 168 400\" stroke-width=\"24\"/>\n    <path d=\"M344 112 C344 184, 168 184, 168 256 C168 328, 344 328, 344 400\" stroke-width=\"24\" stroke-opacity=\"0.72\"/>\n    <line x1=\"186\" y1=\"146\" x2=\"326\" y2=\"146\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n    <line x1=\"214\" y1=\"194\" x2=\"298\" y2=\"194\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"214\" y1=\"318\" x2=\"298\" y2=\"318\" stroke-width=\"14\" stroke-opacity=\"0.75\"/>\n    <line x1=\"186\" y1=\"366\" x2=\"326\" y2=\"366\" stroke-width=\"14\" stroke-opacity=\"0.9\"/>\n  </g>\n</svg>"},{"id":"anatomy","name":"断层解剖学错题集","shortName":"断层解剖学","codePrefix":"SA","color":"#9b4a2c","darkColor":"#e59676","storageKey":"sectional_anatomy_mistake_bank_v1","tagline":"八次课后测试全录，含 29 道临床影像病例定位专攻","sourceDesc":"课程八次课后测试选择题汇总（256 题含 29 道临床影像定位题）","repoSlug":"anatomy-quiz","onlinePath":"/anatomy-quiz/","localPath":"../断层解剖学错题集/index.html","category":"basic","highlights":["八次测试全覆","29 临床影像定位","逐题背题"],"totalItems":256,"choiceCount":256,"flashcardCount":0,"contrastCount":0,"cautionCount":0,"chapterCount":8,"chapters":["第一次 · 断层解剖概述与颅脑体表定位","第二次 · 端脑沟回、基底核、侧脑室与脑池","第三次 · 颌面部","第四次 · 脑血管、鞍区与喉","第五次 · 颈部与胸部标志平面","第六次 · 肺与纵隔","第七次 · 肝与腹部标志平面","第八次 · 胰、肾与腹膜后间隙"],"demoChoices":15,"demoFlashcards":0,"demoContrast":0,"updatedAt":"2026-12-16","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#9b4a2c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <ellipse cx=\"256\" cy=\"262\" rx=\"150\" ry=\"118\" stroke-width=\"22\"/>\n    <ellipse cx=\"256\" cy=\"262\" rx=\"88\" ry=\"66\" stroke-width=\"14\" stroke-opacity=\"0.7\"/>\n    <circle cx=\"256\" cy=\"262\" r=\"20\" fill=\"#ffffff\" stroke=\"none\"/>\n    <line x1=\"72\" y1=\"128\" x2=\"440\" y2=\"128\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n    <line x1=\"72\" y1=\"400\" x2=\"440\" y2=\"400\" stroke-width=\"12\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 26\"/>\n  </g>\n</svg>"},{"id":"xigai","name":"习概错题集","shortName":"习概","codePrefix":"XG","color":"#a8322d","darkColor":"#e87f7a","storageKey":"xigai_mistake_bank_v1","tagline":"15 专题单选 + 多选全解，配 22 组易混提法横向对比卡","sourceDesc":"雨课堂复习题库（32 页原卷单选 + 多选去重精校）+ 22 组易混提法对比卡","repoSlug":"xigai-quiz","onlinePath":"/xigai-quiz/","localPath":"../习概错题集/index.html","category":"public","highlights":["单选 + 多选","22 组提法对比卡","逐题背题"],"totalItems":204,"choiceCount":204,"flashcardCount":0,"contrastCount":22,"cautionCount":0,"chapterCount":15,"chapters":["导论与新时代历史方位","第二章 坚持和加强党的全面领导","第三章 坚持以人民为中心","第四章 中国式现代化与中华民族伟大复兴","第五章 全面深化改革开放","第六章 推动高质量发展与经济建设","第七章 社会主义现代化建设的教育、科技、人才战略","第八章 发展全过程人民民主","第九章 全面依法治国与法治中国建设","第十章 建设社会主义文化强国","第十一章 保障和改善民生与社会建设","第十二章 建设社会主义生态文明","第十三至十五章 国家安全、强军与“一国两制”","第十六章 中国特色大国外交和推动构建人类命运共同体","第十七章 全面从严治党与党的自我革命"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-19","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#a8322d\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 极简展开书卷 -->\n    <path d=\"M120 344 C156 320, 214 322, 256 348 C298 322, 356 320, 392 344 L392 192 C356 170, 298 172, 256 196 C214 172, 156 170, 120 192 Z\" stroke-width=\"20\"/>\n    <line x1=\"256\" y1=\"196\" x2=\"256\" y2=\"348\" stroke-width=\"16\" stroke-opacity=\"0.82\"/>\n    <line x1=\"158\" y1=\"234\" x2=\"220\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"158\" y1=\"274\" x2=\"216\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"292\" y1=\"234\" x2=\"354\" y2=\"234\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <line x1=\"296\" y1=\"274\" x2=\"354\" y2=\"274\" stroke-width=\"12\" stroke-opacity=\"0.72\"/>\n    <!-- 顶部启明星徽 -->\n    <path d=\"M256 102 L267 132 L299 132 L273 150 L283 180 L256 162 L229 180 L239 150 L213 132 L245 132 Z\" fill=\"#ffffff\" stroke=\"none\"/>\n  </g>\n</svg>"},{"id":"preventive","name":"预防医学错题集","shortName":"预防医学","codePrefix":"PM","color":"#2f6b3c","darkColor":"#74c48a","storageKey":"preventive_mistake_bank_v1","tagline":"六次测试 + 考前补充 7 大专题，配 22 组公式与职业中毒卡","sourceDesc":"雨课堂六次阶段测试原卷（去重）+ 考前补充题库 + 雨课堂增补真题精选 + 22 组公式概念对比卡","repoSlug":"preventive-quiz","onlinePath":"/preventive-quiz/","localPath":"../预防医学错题集/index.html","category":"public","highlights":["六测 + 补充真题","22 组公式概念卡","逐题背题"],"totalItems":322,"choiceCount":322,"flashcardCount":0,"contrastCount":22,"cautionCount":9,"chapterCount":7,"chapters":["一、预防医学绪论、健康促进与临床预防服务","二、流行病学原理、研究方法与疾病监测","三、环境卫生学与环境污染","四、生物地球化学性疾病（地方病）","五、合理营养、身体活动与食品安全","六、职业卫生与职业病","七、儿少卫生、卫生服务与突发公卫事件"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-26","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2f6b3c\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 公共卫生守护盾牌 -->\n    <path d=\"M256 96 L380 144 L380 250 C380 334, 326 390, 256 420 C186 390, 132 334, 132 250 L132 144 Z\" stroke-width=\"22\"/>\n    <!-- 医学守护十字 -->\n    <line x1=\"256\" y1=\"184\" x2=\"256\" y2=\"322\" stroke-width=\"24\"/>\n    <line x1=\"188\" y1=\"253\" x2=\"324\" y2=\"253\" stroke-width=\"24\"/>\n    <!-- 顶部生态嫩芽点缀 -->\n    <circle cx=\"256\" cy=\"140\" r=\"10\" fill=\"#ffffff\" stroke=\"none\" opacity=\"0.88\"/>\n  </g>\n</svg>"},{"id":"healthlaw","name":"卫生法规错题集","shortName":"卫生法规","codePrefix":"HL","color":"#2c5f63","darkColor":"#6ebcc2","storageKey":"healthlaw_mistake_bank_v1","tagline":"医疗损害与药品管理法精校，配 18 组法条对比卡与防盲从提示","sourceDesc":"雨课堂第五、六章阶段测试原卷（医疗损害法律制度 / 药品管理法）+ 18 组法条对比卡","repoSlug":"healthlaw-quiz","onlinePath":"/healthlaw-quiz/","localPath":"../卫生法规错题集/index.html","category":"public","highlights":["法条防盲从标注","18 组法条对比卡","逐题背题"],"totalItems":100,"choiceCount":100,"flashcardCount":0,"contrastCount":18,"cautionCount":8,"chapterCount":2,"chapters":["五、医疗损害法律制度","六、药品管理法及其实施条例"],"demoChoices":15,"demoFlashcards":0,"demoContrast":3,"updatedAt":"2026-12-23","iconSvg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#2c5f63\"/>\n  <rect x=\"28\" y=\"28\" width=\"456\" height=\"456\" rx=\"88\" fill=\"none\" stroke=\"rgba(255,255,255,0.22)\" stroke-width=\"6\"/>\n  <g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- 法典天平立柱与底座 -->\n    <line x1=\"256\" y1=\"108\" x2=\"256\" y2=\"394\" stroke-width=\"20\"/>\n    <line x1=\"178\" y1=\"394\" x2=\"334\" y2=\"394\" stroke-width=\"22\"/>\n    <!-- 天平横梁 -->\n    <line x1=\"128\" y1=\"176\" x2=\"384\" y2=\"176\" stroke-width=\"20\"/>\n    <!-- 顶部医法圆环 -->\n    <circle cx=\"256\" cy=\"128\" r=\"20\" stroke-width=\"16\"/>\n    <!-- 左秤盘 -->\n    <path d=\"M128 176 L92 268 L164 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M84 268 C94 300, 162 300, 172 268\" stroke-width=\"16\"/>\n    <!-- 右秤盘 -->\n    <path d=\"M384 176 L348 268 L420 268 Z\" stroke-width=\"14\"/>\n    <path d=\"M340 268 C350 300, 418 300, 428 268\" stroke-width=\"16\"/>\n    <!-- 中央医学十字点缀 -->\n    <line x1=\"256\" y1=\"252\" x2=\"256\" y2=\"312\" stroke-width=\"18\"/>\n    <line x1=\"226\" y1=\"282\" x2=\"286\" y2=\"282\" stroke-width=\"18\"/>\n  </g>\n</svg>"}]};
       const THEME_KEY = "kaing_portal_theme_v1";
       const SHARED_CODE_KEY = "kaing_lic_shared_v1";
       const OWNER_SYNC_META_KEY = "kaing_owner_cloud_meta_v1";
+      const BUYER_SYNC_META_KEY = "kaing_buyer_cloud_meta_v1";
+      const STATUS_LIST = ["untested", "weak", "learning", "mastered"];
+      const LEGACY_PREFIX_MAP = {
+        PHARMA_SYNC_V1: "pharma",
+        PATHOPHYS_SYNC_V1: "pathophys",
+        GENETICS_SYNC_V1: "genetics",
+        SECTIONAL_SYNC_V1: "anatomy",
+        XIGAI_SYNC_V1: "xigai",
+        PREVENTIVE_SYNC_V1: "preventive",
+        HEALTHLAW_SYNC_V1: "healthlaw"
+      };
       const isLocalFile = location.protocol === "file:";
+      const isWeChat = /MicroMessenger/i.test((typeof navigator !== "undefined" && navigator.userAgent) || "");
 
       let currentFilter = "all";
       let searchQuery = "";
@@ -1521,15 +1629,40 @@
         document.getElementById("portalBuyModal").classList.add("hidden");
       }
 
+      function copyTextReliable(text, textareaEl) {
+        const fallback = () => {
+          try {
+            let ta = textareaEl;
+            let temp = false;
+            if (!ta) {
+              ta = document.createElement("textarea");
+              ta.value = text;
+              ta.setAttribute("readonly", "");
+              ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+              document.body.appendChild(ta);
+              temp = true;
+            }
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            const ok = document.execCommand("copy");
+            if (temp) ta.remove();
+            return ok;
+          } catch (_) {
+            return false;
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(() => true, () => fallback());
+        }
+        return Promise.resolve(fallback());
+      }
+
       function copyWechat() {
         const text = DATA.wechatId;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(() => showToast("已复制微信号 " + text + "，添加时请备注「错题集」"))
-            .catch(() => showToast("请添加微信：" + text + "（备注错题集）"));
-        } else {
-          showToast("请添加微信：" + text + "（备注错题集）");
-        }
+        copyTextReliable(text).then((ok) => {
+          showToast(ok ? ("已复制微信号 " + text + "，添加时请备注「错题集」") : ("请添加微信：" + text + "（备注错题集）"));
+        });
       }
 
       // ==================== 弹窗 2：本机授权与全七科纯学习进度备份中心 ====================
@@ -1579,6 +1712,38 @@
         document.getElementById("centerProgSummary").textContent =
           "累计练过 " + totalTested + " 题 · 已掌握 " + totalMastered + " 题 · 收藏 " + totalFav + " 题";
 
+        const wxTip = document.getElementById("portalWxBackupTip");
+        if (wxTip) wxTip.classList.toggle("hidden", !isWeChat);
+        const expBox = document.getElementById("portalCodeExportBox");
+        const impBox = document.getElementById("portalCodeImportBox");
+        if (expBox) expBox.classList.add("hidden");
+        if (impBox) impBox.classList.add("hidden");
+
+        // 买家自动云同步状态卡片（仅当本机已开通并同步过时低调显示）
+        const buyerCard = document.getElementById("buyerSyncMetaCard");
+        try {
+          const bRaw = localStorage.getItem(BUYER_SYNC_META_KEY);
+          if (buyerCard && bRaw) {
+            const bMeta = JSON.parse(bRaw);
+            if (bMeta && bMeta.subjects && Object.keys(bMeta.subjects).length > 0) {
+              document.getElementById("buyerSyncTailBadge").textContent = bMeta.tail ? ("已绑 #" + bMeta.tail) : "自动互通中";
+              const bRows = DATA.subjects.map((s) => {
+                const rec = bMeta.subjects[s.id];
+                const right = rec ? (rec.count + " 条 · " + formatShortTime(rec.lastSyncAt)) : "进入该科自动同步";
+                return '<a class="owner-sync-item" href="' + getHref(s) + '"><span>' + escapeHtml(s.shortName) + '</span><span>' + escapeHtml(right) + '</span></a>';
+              }).join("");
+              document.getElementById("buyerSyncList").innerHTML = bRows;
+              buyerCard.classList.remove("hidden");
+            } else {
+              buyerCard.classList.add("hidden");
+            }
+          } else if (buyerCard) {
+            buyerCard.classList.add("hidden");
+          }
+        } catch (_) {
+          if (buyerCard) buyerCard.classList.add("hidden");
+        }
+
         // 站长隐藏态：仅当本机留有同步元信息时才低调展示，普通买家完全不可见
         const ownerCard = document.getElementById("ownerSyncMetaCard");
         try {
@@ -1621,10 +1786,299 @@
             if (k && k.startsWith("kaing_lic_")) keys.push(k);
           }
           keys.forEach((k) => localStorage.removeItem(k));
+          localStorage.removeItem(BUYER_SYNC_META_KEY);
         } catch (_) {}
         renderAll();
         openCenterModal();
         showToast("已退出本机全部授权，所有刷题进度均完整保留");
+      }
+
+      // ==================== 微信专用全科压缩进度口令（与全 7 科 V2/V1 100% 互通） ====================
+      function bytesToBase64Url(u8) {
+        let bin = "";
+        const chunk = 0x8000;
+        for (let i = 0; i < u8.length; i += chunk) {
+          bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+        }
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      }
+
+      function base64UrlToBytes(b64u) {
+        let s = String(b64u || "").replace(/-/g, "+").replace(/_/g, "/");
+        while (s.length % 4) s += "=";
+        const bin = atob(s);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function gzipTextToB64Url(text) {
+        const raw = new TextEncoder().encode(text);
+        if (typeof CompressionStream === "function" && typeof Response === "function") {
+          try {
+            const stream = new Response(raw).body.pipeThrough(new CompressionStream("gzip"));
+            const buf = await new Response(stream).arrayBuffer();
+            return { compressed: true, data: bytesToBase64Url(new Uint8Array(buf)) };
+          } catch (_) {}
+        }
+        return { compressed: false, data: bytesToBase64Url(raw) };
+      }
+
+      async function gunzipB64UrlToText(b64u, compressed) {
+        const bytes = base64UrlToBytes(b64u);
+        if (!compressed) return new TextDecoder().decode(bytes);
+        if (typeof DecompressionStream !== "function" || typeof Response !== "function") {
+          throw new Error("当前浏览器版本较旧暂不支持解压，请升级微信或换用系统浏览器恢复");
+        }
+        const stream = new Response(bytes).body.pipeThrough(new DecompressionStream("gzip"));
+        const buf = await new Response(stream).arrayBuffer();
+        return new TextDecoder().decode(new Uint8Array(buf));
+      }
+
+      function packSubjectCompact(st) {
+        const pOut = {};
+        Object.entries((st && st.progress) || {}).forEach(([qid, rec]) => {
+          if (!rec || typeof rec !== "object") return;
+          const stIdx = Math.max(0, STATUS_LIST.indexOf(rec.status || "untested"));
+          const streak = Number(rec.streak || 0) || 0;
+          const cc = Number(rec.correctCount || 0) || 0;
+          const wc = Number(rec.wrongCount || 0) || 0;
+          const lastSec = rec.lastTestedAt ? Math.floor(Number(rec.lastTestedAt) / 1000) : 0;
+          const nextSec = rec.nextReviewAt ? Math.floor(Number(rec.nextReviewAt) / 1000) : 0;
+          const tags = Array.isArray(rec.mistakeTags) ? rec.mistakeTags.filter(Boolean) : [];
+          const note = rec.note ? String(rec.note).trim() : "";
+          const row = [stIdx, streak, cc, wc, lastSec, nextSec];
+          if (note) row.push(tags, note);
+          else if (tags.length > 0) row.push(tags);
+          pOut[qid] = row;
+        });
+
+        const fOut = [];
+        Object.entries((st && st.favorites) || {}).forEach(([qid, fv]) => {
+          if (!qid) return;
+          const obj = fv === true ? { v: true, t: 1000 } : (fv && typeof fv === "object" ? fv : null);
+          if (obj && (obj.v || obj.t)) {
+            fOut.push([qid, obj.v ? 1 : 0, obj.t ? Math.floor(Number(obj.t) / 1000) : 0]);
+          }
+        });
+
+        const dyOut = {};
+        Object.entries((st && st.daily) || {}).forEach(([day, val]) => {
+          if (!val || typeof val !== "object") return;
+          const t = Number(val.total) || 0;
+          const c = Number(val.correct) || 0;
+          if (t > 0 || c > 0) dyOut[day] = [t, c];
+        });
+
+        const del = Array.isArray(st && st.deletedIds) ? st.deletedIds : [];
+        const hasAny = Object.keys(pOut).length > 0 || fOut.length > 0 || del.length > 0 || Object.keys(dyOut).length > 0;
+        if (!hasAny) return null;
+        const out = { p: pOut };
+        if (fOut.length > 0) out.f = fOut;
+        if (del.length > 0) out.d = del;
+        if (Object.keys(dyOut).length > 0) out.dy = dyOut;
+        return out;
+      }
+
+      function unpackSubjectDump(raw) {
+        const progress = {};
+        Object.entries((raw && (raw.p || raw.progress)) || {}).forEach(([qid, rec]) => {
+          if (Array.isArray(rec)) {
+            const lastSec = Number(rec[4] || 0);
+            const nextSec = Number(rec[5] || 0);
+            progress[qid] = {
+              status: STATUS_LIST[Number(rec[0]) || 0] || "untested",
+              streak: Number(rec[1] || 0) || 0,
+              correctCount: Number(rec[2] || 0) || 0,
+              wrongCount: Number(rec[3] || 0) || 0,
+              lastTestedAt: lastSec ? lastSec * 1000 : null,
+              nextReviewAt: nextSec ? nextSec * 1000 : null,
+              mistakeTags: Array.isArray(rec[6]) ? rec[6] : [],
+              note: typeof rec[7] === "string" ? rec[7] : ""
+            };
+          } else if (rec && typeof rec === "object") {
+            progress[qid] = rec;
+          }
+        });
+
+        const favorites = {};
+        const fRaw = raw && (raw.f || raw.favorites);
+        if (Array.isArray(fRaw)) {
+          fRaw.forEach((row) => {
+            if (!Array.isArray(row) || !row[0]) return;
+            favorites[row[0]] = { v: Boolean(row[1]), t: Number(row[2] || 0) * 1000 };
+          });
+        } else if (fRaw && typeof fRaw === "object") {
+          Object.assign(favorites, fRaw);
+        }
+
+        const daily = {};
+        Object.entries((raw && (raw.dy || raw.daily)) || {}).forEach(([day, val]) => {
+          if (Array.isArray(val)) daily[day] = { total: Number(val[0]) || 0, correct: Number(val[1]) || 0 };
+          else if (val && typeof val === "object") daily[day] = { total: Number(val.total) || 0, correct: Number(val.correct) || 0 };
+        });
+
+        const deletedIds = Array.isArray(raw && (raw.d || raw.deletedIds)) ? (raw.d || raw.deletedIds) : [];
+        return { progress, favorites, deletedIds, daily };
+      }
+
+      function mergeSubjectsDumpMap(subjectsMap) {
+        const subMap = new Map(DATA.subjects.map((s) => [s.id, s]));
+        let mergedSubjects = 0;
+        let mergedRecords = 0;
+
+        Object.entries(subjectsMap || {}).forEach(([subId, dump]) => {
+          const s = subMap.get(subId);
+          if (!s || !dump || typeof dump !== "object") return;
+          let existing = {};
+          try {
+            const raw = localStorage.getItem(s.storageKey);
+            if (raw) existing = JSON.parse(raw) || {};
+          } catch (_) {}
+
+          const curProg = existing.progress && typeof existing.progress === "object" ? existing.progress : {};
+          const incProg = dump.progress && typeof dump.progress === "object" ? dump.progress : {};
+          Object.entries(incProg).forEach(([qid, inc]) => {
+            if (!inc || typeof inc !== "object") return;
+            const cur = curProg[qid];
+            if (!cur || Number(inc.lastTestedAt || 0) >= Number(cur.lastTestedAt || 0)) {
+              curProg[qid] = {
+                ...cur,
+                ...inc,
+                note: (inc.note && String(inc.note).trim()) ? inc.note : ((cur && cur.note) || ""),
+                mistakeTags: (Array.isArray(inc.mistakeTags) && inc.mistakeTags.length) ? inc.mistakeTags : ((cur && cur.mistakeTags) || [])
+              };
+              mergedRecords += 1;
+            }
+          });
+
+          const curFav = existing.favorites && typeof existing.favorites === "object" ? existing.favorites : {};
+          const incFav = dump.favorites && typeof dump.favorites === "object" ? dump.favorites : {};
+          Object.entries(incFav).forEach(([qid, val]) => {
+            const incObj = val === true ? { v: true, t: 1000 } : (val && typeof val === "object" ? val : null);
+            if (!incObj) return;
+            const curObj = curFav[qid] === true ? { v: true, t: 1000 } : (curFav[qid] && typeof curFav[qid] === "object" ? curFav[qid] : null);
+            if (!curObj || Number(incObj.t || 0) >= Number(curObj.t || 0)) {
+              curFav[qid] = incObj;
+            }
+          });
+
+          const curDel = Array.isArray(existing.deletedIds) ? existing.deletedIds : [];
+          const incDel = Array.isArray(dump.deletedIds) ? dump.deletedIds : [];
+          const curDaily = existing.daily && typeof existing.daily === "object" ? existing.daily : {};
+          const incDaily = dump.daily && typeof dump.daily === "object" ? dump.daily : {};
+          Object.entries(incDaily).forEach(([dayKey, val]) => {
+            if (!val || typeof val !== "object") return;
+            const prev = curDaily[dayKey] || { total: 0, correct: 0 };
+            curDaily[dayKey] = {
+              total: Math.max(Number(prev.total) || 0, Number(val.total) || 0),
+              correct: Math.max(Number(prev.correct) || 0, Number(val.correct) || 0)
+            };
+          });
+
+          existing.progress = curProg;
+          existing.favorites = curFav;
+          existing.deletedIds = Array.from(new Set([...curDel, ...incDel]));
+          existing.daily = curDaily;
+          localStorage.setItem(s.storageKey, JSON.stringify(existing));
+          mergedSubjects += 1;
+        });
+
+        return { mergedSubjects, mergedRecords };
+      }
+
+      async function generateAndCopyAllSyncCode() {
+        const subs = {};
+        let totalRecords = 0;
+        DATA.subjects.forEach((s) => {
+          try {
+            const raw = localStorage.getItem(s.storageKey);
+            if (!raw) return;
+            const st = JSON.parse(raw);
+            const packed = packSubjectCompact(st);
+            if (packed) {
+              subs[s.id] = packed;
+              totalRecords += Object.keys(packed.p || {}).length;
+            }
+          } catch (_) {}
+        });
+
+        const subCount = Object.keys(subs).length;
+        if (subCount === 0) {
+          showToast("当前浏览器暂无可搬家的刷题记录");
+          return;
+        }
+
+        const payload = { v: 2, t: Math.floor(Date.now() / 1000), subs };
+        const { compressed, data } = await gzipTextToB64Url(JSON.stringify(payload));
+        const code = (compressed ? "KAING_ALL_V2:" : "KAING_ALL_V2P:") + data;
+
+        const impBox = document.getElementById("portalCodeImportBox");
+        const expBox = document.getElementById("portalCodeExportBox");
+        const metaEl = document.getElementById("portalCodeExportMeta");
+        const ta = document.getElementById("portalExportCodeText");
+        if (impBox) impBox.classList.add("hidden");
+        if (expBox) expBox.classList.remove("hidden");
+        if (ta) ta.value = code;
+        if (metaEl) {
+          metaEl.textContent =
+            (compressed ? "已高效压缩" : "兼容编码") +
+            " · 涵盖 " + subCount + " 科共 " + totalRecords + " 条进度 · 约 " + code.length + " 字（可直接发给微信文件传输助手）";
+        }
+        const ok = await copyTextReliable(code, ta);
+        if (ok) {
+          showToast("全科进度口令已复制！发给微信「文件传输助手」再到另一端粘贴即可");
+        } else {
+          if (ta) { ta.focus(); ta.select(); }
+          showToast("请长按上方已选中的口令文本，点击「拷贝」即可");
+        }
+      }
+
+      async function importSyncCodeOnPortal(rawText) {
+        const compact = String(rawText || "").replace(/\s+/g, "");
+        if (!compact) throw new Error("请先粘贴另一台设备复制的进度口令");
+
+        const tokenMatch = compact.match(/(KAING_ALL_V2P?:[A-Za-z0-9_-]+|KAING_S2P?:[a-z0-9_-]+:[A-Za-z0-9_-]+|[A-Z]+_SYNC_V1:[A-Za-z0-9+/=_-]+)/);
+        const token = tokenMatch ? tokenMatch[1] : compact;
+
+        const subjectsMap = {};
+        if (token.startsWith("KAING_ALL_V2:") || token.startsWith("KAING_ALL_V2P:")) {
+          const compressed = token.startsWith("KAING_ALL_V2:");
+          const body = token.slice(compressed ? "KAING_ALL_V2:".length : "KAING_ALL_V2P:".length);
+          const parsed = JSON.parse(await gunzipB64UrlToText(body, compressed));
+          if (!parsed || !parsed.subs || typeof parsed.subs !== "object") {
+            throw new Error("全科口令内容无效，请重新完整复制");
+          }
+          Object.entries(parsed.subs).forEach(([subId, subRaw]) => {
+            subjectsMap[subId] = unpackSubjectDump(subRaw);
+          });
+        } else if (token.startsWith("KAING_S2:") || token.startsWith("KAING_S2P:")) {
+          const compressed = token.startsWith("KAING_S2:");
+          const rest = token.slice(compressed ? "KAING_S2:".length : "KAING_S2P:".length);
+          const colonIdx = rest.indexOf(":");
+          if (colonIdx <= 0) throw new Error("单科口令不完整，请重新完整复制");
+          const subId = rest.slice(0, colonIdx);
+          const body = rest.slice(colonIdx + 1);
+          const parsed = JSON.parse(await gunzipB64UrlToText(body, compressed));
+          subjectsMap[subId] = unpackSubjectDump(parsed);
+        } else {
+          const colonIdx = token.indexOf(":");
+          const prefixKey = colonIdx > 0 ? token.slice(0, colonIdx) : "";
+          const subId = LEGACY_PREFIX_MAP[prefixKey];
+          if (!subId) {
+            throw new Error("未识别到有效的进度口令，请确认已完整复制（支持全科与全部 7 科单科口令）");
+          }
+          const bin = atob(token.slice(colonIdx + 1));
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+          const parsed = JSON.parse(new TextDecoder().decode(bytes));
+          subjectsMap[subId] = unpackSubjectDump(parsed);
+        }
+
+        const { mergedSubjects, mergedRecords } = mergeSubjectsDumpMap(subjectsMap);
+        renderAll();
+        openCenterModal();
+        showToast("恢复成功！已智能合并 " + mergedSubjects + " 科共 " + mergedRecords + " 条学习进度");
       }
 
       function exportAllSubjectsProgress() {
@@ -1777,6 +2231,34 @@
         document.getElementById("centerLogoutConfirm").classList.add("hidden");
       });
       document.getElementById("btnConfirmCenterLogout").addEventListener("click", clearAllLocalLicenses);
+      document.getElementById("btnGenAllSyncCode").addEventListener("click", () => {
+        generateAndCopyAllSyncCode().catch((err) => showToast("生成口令失败：" + ((err && err.message) || "请重试")));
+      });
+      document.getElementById("btnCopyAllSyncCodeAgain").addEventListener("click", () => {
+        const ta = document.getElementById("portalExportCodeText");
+        if (!ta || !ta.value) return;
+        copyTextReliable(ta.value, ta).then((ok) => {
+          showToast(ok ? "全科进度口令已复制！" : "请长按上方文本框点击「拷贝」");
+        });
+      });
+      document.getElementById("btnCloseCodeExportBox").addEventListener("click", () => {
+        document.getElementById("portalCodeExportBox").classList.add("hidden");
+      });
+      document.getElementById("btnShowPasteAllCode").addEventListener("click", () => {
+        document.getElementById("portalCodeExportBox").classList.add("hidden");
+        document.getElementById("portalCodeImportBox").classList.remove("hidden");
+        const ta = document.getElementById("portalImportCodeText");
+        if (ta) { ta.value = ""; ta.focus(); }
+      });
+      document.getElementById("btnCloseCodeImportBox").addEventListener("click", () => {
+        document.getElementById("portalCodeImportBox").classList.add("hidden");
+      });
+      document.getElementById("btnConfirmImportAllCode").addEventListener("click", () => {
+        const ta = document.getElementById("portalImportCodeText");
+        importSyncCodeOnPortal(ta ? ta.value : "").catch((err) => {
+          showToast("恢复失败：" + ((err && err.message) || "口令无法解析"));
+        });
+      });
       document.getElementById("btnExportAllProgress").addEventListener("click", exportAllSubjectsProgress);
       document.getElementById("inputImportAllProgress").addEventListener("change", (e) => {
         const f = e.target.files && e.target.files[0];
